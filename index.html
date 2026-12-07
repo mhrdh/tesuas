@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Latihan Soal & Rangkuman ASAS Kelas XI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-body: #f4f6f9;
+      --bg-card: #ffffff;
+      --text-primary: #111827;
+      --text-secondary: #4b5563;
+      --border: #e5e7eb;
+      --accent-pkn: #b91c1c;
+      --accent-pkn-light: #fef2f2;
+      --accent-eng: #1d4ed8;
+      --accent-eng-light: #eff6ff;
+      --ok-bg: #f0fdf4;
+      --ok-border: #16a34a;
+      --ok-text: #15803d;
+      --err-bg: #fef2f2;
+      --err-border: #dc2626;
+      --err-text: #b91c1c;
+      --radius: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-body);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+    }
+
+    .app-wrap {
+      width: 100%;
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ================= HALAMAN UTAMA (2 KOTAK + TOMBOL RANGKUMAN) ================= */
+    .home-header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .home-header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 6px;
+    }
+
+    .home-header p {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .home-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 680px) {
+      .home-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .subject-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .subject-box:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.07);
+    }
+
+    .subject-box.pkn:hover {
+      border-color: var(--accent-pkn);
+    }
+
+    .subject-box.eng:hover {
+      border-color: var(--accent-eng);
+    }
+
+    .box-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    .pkn .box-tag {
+      background: var(--accent-pkn-light);
+      color: var(--accent-pkn);
+    }
+
+    .eng .box-tag {
+      background: var(--accent-eng-light);
+      color: var(--accent-eng);
+    }
+
+    .subject-box h2 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: var(--text-primary);
+    }
+
+    .subject-box .desc {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      margin-bottom: 18px;
+    }
+
+    .detail-list {
+      list-style: none;
+      font-size: 0.86rem;
+      color: #374151;
+      margin-bottom: 22px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .detail-list li {
+      margin-bottom: 6px;
+      padding-left: 14px;
+      position: relative;
+    }
+
+    .detail-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #6b7280;
+    }
+
+    .btn-enter {
+      width: 100%;
+      padding: 12px 16px;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .pkn .btn-enter {
+      background-color: var(--accent-pkn);
+    }
+
+    .eng .btn-enter {
+      background-color: var(--accent-eng);
+    }
+
+    .summary-menu-box {
+      background: var(--bg-card);
+      border: 1.5px dashed #93c5fd;
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      text-align: center;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s;
+    }
+
+    .summary-menu-box:hover {
+      background: #eff6ff;
+      border-color: var(--accent-eng);
+    }
+
+    .summary-menu-box h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--accent-eng);
+      margin-bottom: 4px;
+    }
+
+    .summary-menu-box p {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    /* ================= TAMPILAN KUIS & CBT ================= */
+    .quiz-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      position: relative;
+    }
+
+    @media (max-width: 540px) {
+      .quiz-panel {
+        padding: 18px 16px;
+      }
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .btn-ghost {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-ghost:hover {
+      background: #f9fafb;
+    }
+
+    .progress-info {
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .cbt-container {
+      position: relative;
+    }
+
+    .cbt-icon-btn {
+      background: #f3f4f6;
+      border: 1px solid var(--border);
+      color: var(--text-primary);
+      padding: 7px 12px;
+      border-radius: 7px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cbt-icon-btn:hover {
+      background: #e5e7eb;
+    }
+
+    .cbt-dropdown {
+      display: none;
+      position: absolute;
+      right: 0;
+      top: 42px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      width: 300px;
+      max-height: 350px;
+      overflow-y: auto;
+      padding: 14px;
+      z-index: 100;
+    }
+
+    .cbt-dropdown.show {
+      display: block;
+    }
+
+    .cbt-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .cbt-num {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      padding: 8px 0;
+      text-align: center;
+      font-size: 0.8rem;
+      font-weight: 600;
+      border-radius: 6px;
+      cursor: pointer;
+      color: var(--text-secondary);
+    }
+
+    .cbt-num:hover {
+      background: #e5e7eb;
+    }
+
+    .cbt-num.current {
+      border-color: var(--accent-eng);
+      color: var(--accent-eng);
+      background: var(--accent-eng-light);
+    }
+
+    .cbt-num.answered {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+    }
+
+    .meta-line {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .topic-label {
+      font-size: 0.8rem;
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .passage-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 3.5px solid #475569;
+      border-radius: 6px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 0.91rem;
+      color: #1f2937;
+      line-height: 1.65;
+    }
+
+    .passage-heading {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: #475569;
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+    }
+
+    .question-prompt {
+      font-size: 1.03rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .opt-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 11px;
+      width: 100%;
+      text-align: left;
+      background: #ffffff;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+    }
+
+    .opt-item:hover:not(:disabled) {
+      background: #f9fafb;
+      border-color: #9ca3af;
+    }
+
+    .opt-item:disabled {
+      cursor: default;
+    }
+
+    .opt-letter {
+      flex-shrink: 0;
+      width: 25px;
+      height: 25px;
+      border-radius: 5px;
+      background: #f3f4f6;
+      color: #374151;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .opt-item.is-correct {
+      background: var(--ok-bg);
+      border-color: var(--ok-border);
+      color: var(--ok-text);
+      font-weight: 500;
+    }
+
+    .opt-item.is-correct .opt-letter {
+      background: var(--ok-border);
+      color: #ffffff;
+    }
+
+    .opt-item.is-wrong {
+      background: var(--err-bg);
+      border-color: var(--err-border);
+      color: var(--err-text);
+    }
+
+    .opt-item.is-wrong .opt-letter {
+      background: var(--err-border);
+      color: #ffffff;
+    }
+
+    .feedback-panel {
+      margin-top: 18px;
+      padding: 14px 16px;
+      border-radius: 8px;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      border: 1px solid;
+    }
+
+    .feedback-panel.ok {
+      background: var(--ok-bg);
+      border-color: #bbf7d0;
+      color: #14532d;
+    }
+
+    .feedback-panel.err {
+      background: var(--err-bg);
+      border-color: #fecaca;
+      color: #7f1d1d;
+    }
+
+    .feedback-status {
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .bottom-nav {
+      margin-top: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+    }
+
+    .btn-primary {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    /* ================= TAMPILAN RANGKUMAN MATERI ================= */
+    .summary-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .summary-tab-bar {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 14px;
+    }
+
+    .summary-content-body {
+      max-height: 500px;
+      overflow-y: auto;
+      padding-right: 8px;
+      font-size: 0.92rem;
+      color: #374151;
+      line-height: 1.7;
+    }
+
+    .summary-content-body h3 {
+      font-size: 1.15rem;
+      color: var(--text-primary);
+      margin: 16px 0 8px;
+    }
+
+    .summary-content-body h4 {
+      font-size: 1.02rem;
+      color: var(--text-primary);
+      margin: 14px 0 6px;
+    }
+
+    .summary-content-body p, .summary-content-body li {
+      margin-bottom: 8px;
+    }
+
+    .summary-content-body ul {
+      padding-left: 20px;
+      margin-bottom: 12px;
+    }
+
+    /* ================= HALAMAN HASIL ================= */
+    .result-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    .score-display {
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin: 12px 0 4px;
+      color: var(--text-primary);
+    }
+
+    .score-sub {
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+      margin-bottom: 20px;
+    }
+
+    .stats-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .stat-pill {
+      padding: 10px 18px;
+      border-radius: 8px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .result-btns {
+      display: flex;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-wrap">
+    <!-- ==================== 1. MENU UTAMA (2 KOTAK + RANGKUMAN) ==================== -->
+    <div id="view-home">
+      <div class="home-header">
+        <h1>Persiapan ASAS Kelas XI / Fase F</h1>
+      </div>
+
+      <div class="home-grid">
+        <!-- KOTAK 1: PENDIDIKAN PANCASILA -->
+        <div class="subject-box pkn" role="button" tabindex="0" onclick="openSubject('pkn')" onkeydown="if(event.key==='Enter') openSubject('pkn')">
+          <div>
+            <span class="box-tag">60 Soal • Kelas XI / Fase F</span>
+            <h2>Pendidikan Pancasila</h2>
+            <p class="desc">60 Soal</p>
+            <ul class="detail-list">
+              <li>Makna Sila 1–5 &amp; Kesatuan Hierarkis Piramidal</li>
+              <li>Pancasila sebagai Ideologi Terbuka, Peluang &amp; Tantangan Global</li>
+              <li>Periodisasi UUD &amp; 4 Tahap Amandemen UUD NRI Tahun 1945</li>
+              <li>Budaya Demokrasi, Peran Pers &amp; Literasi Keterbukaan Informasi</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-enter">Mulai Latihan PKN →</button>
+        </div>
+
+        <!-- KOTAK 2: BAHASA INGGRIS XI TJKT -->
+        <div class="subject-box eng" role="button" tabindex="0" onclick="openSubject('bing')" onkeydown="if(event.key==='Enter') openSubject('bing')">
+          <div>
+            <span class="box-tag">50 Soal • Kelas XI TJKT</span>
+            <h2>Bahasa Inggris</h2>
+            <p class="desc">50 Soal</p>
+            <ul class="detail-list">
+              <li>Report Text: Kesimpulan, Tersurat, Tersirat, Rujukan &amp; Sinonim</li>
+              <li>Simple Present Tense: Kalimat Aktif, Pasif &amp; Cloze Test</li>
+              <li>Explanation Text: Fenomena Alam &amp; Sistem Jaringan Komputer</li>
+              <li>Dilengkapi teks bacaan &amp; pembahasan setiap opsi jawaban</li>
+            </ul>
+          </div>
+          <button type="button" class="btn-enter">Mulai Latihan Bahasa Inggris →</button>
+        </div>
+      </div>
+
+      <!-- KOTAK TAMBAHAN: RANGKUMAN MATERI -->
+      <div class="summary-menu-box" role="button" tabindex="0" onclick="openSummary()" onkeydown="if(event.key==='Enter') openSummary()">
+        <h3>📚 Buka Rangkuman Materi Sesuai Kisi-Kisi</h3>
+      </div>
+    </div>
+
+    <!-- ==================== 2. TAMPILAN KUIS & CBT ==================== -->
+    <div id="view-quiz" class="quiz-panel hidden">
+      <div class="top-bar">
+        <button type="button" class="btn-ghost" onclick="goHome()">Menu Utama</button>
+        <div class="progress-info" id="lbl-progress">Soal 1 dari 60</div>
+        
+        <!-- Ikon CBT Daftar Soal di Pojok Kanan Atas -->
+        <div class="cbt-container">
+          <button type="button" class="cbt-icon-btn" onclick="toggleCbtMenu()">
+            <span>Daftar Soal</span> 
+          </button>
+          <div class="cbt-dropdown" id="cbt-dropdown">
+            <div style="font-size: 0.8rem; font-weight: 600; color: var(--text-secondary);">Navigasi Nomor Soal:</div>
+            <div class="cbt-grid" id="cbt-grid"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="meta-line">
+        <span class="topic-label" id="lbl-topic">Materi Pokok</span>
+      </div>
+
+      <div class="passage-card hidden" id="box-passage">
+        <div class="passage-heading" id="passage-title">Reading Passage</div>
+        <div id="passage-text"></div>
+      </div>
+
+      <div class="question-prompt" id="lbl-question">Teks pertanyaan...</div>
+
+      <div class="options-list" id="box-options"></div>
+
+      <div class="feedback-panel hidden" id="box-feedback">
+        <div class="feedback-status" id="fb-title"></div>
+        <div id="fb-desc"></div>
+      </div>
+
+      <div class="bottom-nav">
+        <button type="button" class="btn-ghost" id="btn-prev" onclick="handlePrev()">← Sebelumnya</button>
+        <button type="button" class="btn-primary" id="btn-next" onclick="handleNext()">Selanjutnya →</button>
+      </div>
+    </div>
+
+    <!-- ==================== 3. TAMPILAN RANGKUMAN MATERI ==================== -->
+    <div id="view-summary" class="summary-panel hidden">
+      <div class="top-bar" style="margin-bottom: 16px;">
+        <button type="button" class="btn-ghost" onclick="goHome()">Menu Utama</button>
+        <div style="font-weight: 700; font-size: 1.05rem; color: var(--accent-eng);">Rangkuman Materi ASAS Kelas XI</div>
+      </div>
+
+      <div class="summary-tab-bar">
+        <button type="button" class="btn-primary" id="sum-btn-pkn" onclick="switchSummary('pkn')">Pendidikan Pancasila</button>
+        <button type="button" class="btn-ghost" id="sum-btn-bing" onclick="switchSummary('bing')">Bahasa Inggris XI TJKT</button>
+      </div>
+
+      <div class="summary-content-body" id="summary-text-container">
+        <!-- Konten diisi via JS -->
+      </div>
+    </div>
+
+    <!-- ==================== 4. HALAMAN HASIL AKHIR ==================== -->
+    <div id="view-result" class="result-panel hidden">
+      <h2 style="font-size: 1.35rem;">Latihan Selesai</h2>
+      <div class="score-display" id="res-nilai">0</div>
+      <div class="score-sub" id="res-note">Ringkasan hasil pengerjaan soal latihan ASAS</div>
+
+      <div class="stats-row">
+        <div class="stat-pill" id="res-total">Total: 0 Soal</div>
+        <div class="stat-pill" style="color: var(--ok-text); background: var(--ok-bg);" id="res-benar">Benar: 0</div>
+        <div class="stat-pill" style="color: var(--err-text); background: var(--err-bg);" id="res-salah">Salah: 0</div>
+      </div>
+
+      <div class="result-btns">
+        <button type="button" class="btn-primary" id="btn-retry" onclick="retryQuiz()">Ulangi Kuis Ini</button>
+        <button type="button" class="btn-ghost" style="padding: 10px 18px;" onclick="goHome()">Kembali ke Menu Utama</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // TEKS BACAAN KONTEKSTUAL BAHASA INGGRIS
+    // =========================================================================
+    const PASSAGES = {
+      routerReport: {
+        title: "Report Text — Network Routers",
+        text: "A router is an essential networking device that forwards data packets between distinct computer networks. Unlike a basic switch that only connects devices within a single local area network (LAN), a router directs internet traffic across multiple networks globally. Modern routers are equipped with built-in firewalls, wireless antennas, and Ethernet ports. They inspect the destination IP address of every incoming data packet and calculate the optimal transmission path using dynamic routing tables. Therefore, routers play a crucial role in ensuring stable and secure connectivity in homes, schools, and enterprises."
+      },
+      fiberReport: {
+        title: "Report Text — Fiber Optic Cables",
+        text: "Fiber optic cables are high-speed transmission media that carry digital data as pulses of light through ultra-thin strands of pure glass or plastic fibers. Unlike traditional copper cables that transmit electrical signals, fiber optic cables offer significantly higher bandwidth and faster transfer rates over long distances. Furthermore, because they utilize light waves instead of electricity, fiber optic cables are completely immune to electromagnetic interference. Consequently, telecommunications providers rely heavily on fiber optic infrastructure to build reliable internet backbone networks."
+      },
+      serverCloze: {
+        title: "Report Text (Cloze Passage) — Web Servers",
+        text: "A web server is a specialized computer system that stores, (15) _______, and delivers web pages to users over the internet. Whenever a user enters a website address into a browser, the browser (16) _______ a request to the hosting server via HTTP or HTTPS protocols. Subsequently, the requested website files (17) _______ back to the user's screen within milliseconds."
+      },
+      cloudExplanation: {
+        title: "Explanation Text — How Cloud Computing Works",
+        text: "Cloud computing refers to the on-demand delivery of computing resources—such as servers, storage, databases, and software—over the internet. Rather than saving files exclusively on a local hard drive, cloud storage enables users to store data in remote server facilities. When a user uploads a file to a cloud platform, the data is encrypted and transmitted across the internet to large data centers. Inside these facilities, virtualization software divides physical servers into multiple virtual machines so computing capacity can be allocated dynamically. As a result, users can access their files securely from any connected device anywhere in the world."
+      },
+      acidRainExplanation: {
+        title: "Explanation Text — How Acid Rain Occurs",
+        text: "Acid rain is a form of precipitation containing abnormally high levels of nitric and sulfuric acids. It occurs primarily when sulfur dioxide (SO2) and nitrogen oxides (NOx) are emitted into the atmosphere by human activities, especially the burning of fossil fuels in power plants and motor vehicles. Once released, these gases rise high into the atmosphere, where they react with water vapor, oxygen, and other chemicals to form acidic pollutants. Subsequently, prevailing winds carry these acidic compounds over long distances before they fall back to the Earth's surface as rain, snow, or fog, damaging aquatic ecosystems, forests, and limestone structures."
+      },
+      dnsExplanation: {
+        title: "Explanation Text — How the Domain Name System (DNS) Works",
+        text: "The Domain Name System (DNS) functions as the directory of the internet by translating human-readable domain names into numerical IP addresses that computers use to locate one another. When a user types a domain name such as 'www.school.sch.id' into a web browser, the operating system first checks its local DNS cache to verify whether the IP address is already stored. If the record is absent locally, a query is sent to a recursive DNS resolver, which communicates sequentially with root, top-level domain (TLD), and authoritative name servers. Once the authoritative server returns the exact IP address, the browser establishes a connection with the target web server and displays the webpage."
+      },
+      tcpExplanation: {
+        title: "Explanation Text — How TCP Three-Way Handshake Works",
+        text: "The Transmission Control Protocol (TCP) uses a three-way handshake mechanism to establish a reliable connection between a client and a server before data transfer begins. First, the client sends a SYN (synchronize) packet to the server to initiate communication. Second, the server responds with a SYN-ACK (synchronize-acknowledge) packet to confirm receipt and readiness. Finally, the client sends back an ACK (acknowledge) packet to the server. Once this three-step sequence is completed, stable bidirectional data transmission can proceed smoothly."
+      },
+      firewallReport: {
+        title: "Report Text — Network Firewalls",
+        text: "A firewall is a network security system designed to monitor and filter incoming and outgoing network traffic based on predetermined security rules. It establishes a protective barrier between a trusted internal network and untrusted external networks, such as the public internet. Firewalls can be implemented as dedicated hardware appliances, software applications, or a combination of both. By inspecting packet headers and blocking suspicious traffic, firewalls prevent unauthorized access to confidential data."
+      }
+    };
+
+    // =========================================================================
+    // BANK SOAL LENGKAP: 60 PKN & 50 BAHASA INGGRIS
+    // =========================================================================
+    const QUIZ_BANK = {
+      pkn: [
+        { topic: "Makna Sila Pertama Pancasila", q: "Makna utama yang terkandung dalam Sila Pertama Pancasila, 'Ketuhanan Yang Maha Esa', bagi kehidupan bernegara di Indonesia adalah...", options: ["Pengakuan bangsa Indonesia atas keberadaan Tuhan Yang Maha Esa serta jaminan kemerdekaan bagi setiap penduduk untuk memeluk agama dan beribadah sesuai keyakinannya.", "Keharusan seluruh warga negara memeluk satu agama resmi yang ditetapkan oleh pemerintah pusat.", "Pemisahan secara mutlak antara nilai-nilai keagamaan dengan penyelenggaraan hukum dan pemerintahan negara.", "Pemberian hak istimewa bagi pemeluk agama mayoritas dalam menduduki jabatan publik.", "Kebebasan menyebarkan paham anti-Tuhan dan menistakan keyakinan umat beragama lain."], correct: 0, exp: "Jawaban A benar karena Indonesia adalah negara berketuhanan yang menjamin kebebasan beragama sesuai Pasal 29 UUD NRI Tahun 1945." },
+        { topic: "Makna Sila Kedua Pancasila", q: "Bentuk pengamalan nyata dari Sila Kedua Pancasila, 'Kemanusiaan yang Adil dan Beradab', dalam pergaulan sehari-hari adalah...", options: ["Mengutamakan kelompok atau daerah asal sendiri ketika menyalurkan bantuan kemanusiaan.", "Memperlakukan setiap manusia sesuai harkat dan martabatnya, menjunjung tinggi HAM, serta bersikap tenggang rasa.", "Memaksakan pendapat pribadi dalam musyawarah kelas agar keputusan segera ditetapkan.", "Menolak bekerja sama dengan teman yang berbeda latar belakang suku dan bahasa daerah.", "Menunjukkan gaya hidup mewah di media sosial demi memperoleh pengakuan status sosial."], correct: 1, exp: "Jawaban B tepat karena Sila ke-2 berintikan penghormatan terhadap martabat manusia, penegakan HAM, serta tenggang rasa." },
+        { topic: "Makna Sila Ketiga Pancasila", q: "Esensi pokok nilai Sila Ketiga Pancasila, 'Persatuan Indonesia', dalam masyarakat yang majemuk adalah...", options: ["Menyeragamkan seluruh adat istiadat dan bahasa daerah menjadi satu kebudayaan tunggal.", "Menempatkan persatuan, kesatuan, serta kepentingan bangsa dan negara di atas kepentingan pribadi atau golongan.", "Membatasi perpindahan penduduk antarprovinsi agar budaya lokal tidak bercampur.", "Menganggap kebudayaan suku sendiri lebih tinggi derajatnya dibandingkan suku bangsa lain.", "Menolak kerja sama dengan negara lain demi menjaga kemurnian tradisi bangsa."], correct: 1, exp: "Jawaban B benar karena Sila ke-3 menuntut sikap nasionalisme dan pengutamaan kepentingan bangsa di atas kepentingan pribadi/golongan." },
+        { topic: "Makna Sila Keempat Pancasila", q: "Penerapan nilai Sila Keempat Pancasila saat mengikuti rapat atau musyawarah pengambilan keputusan bersama ditunjukkan dengan sikap...", options: ["Mempertahankan usulan pribadi secara keras hingga seluruh peserta rapat mengalah.", "Mengutamakan musyawarah untuk mencapai mufakat dengan semangat kekeluargaan dan melaksanakan hasil keputusan dengan penuh tanggung jawab.", "Meninggalkan ruang rapat apabila pendapat kelompoknya tidak diterima oleh peserta lain.", "Menyerahkan seluruh keputusan kepada ketua rapat tanpa perlu mendengarkan masukan anggota.", "Langsung melakukan pemungutan suara (voting) sejak awal rapat agar menghemat waktu."], correct: 1, exp: "Jawaban B tepat karena inti Sila ke-4 adalah musyawarah untuk mufakat yang dilandasi akal sehat dan tanggung jawab." },
+        { topic: "Makna Sila Kelima Pancasila", q: "Tujuan utama yang hendak diwujudkan melalui pengamalan Sila Kelima Pancasila, 'Keadilan Sosial bagi Seluruh Rakyat Indonesia', adalah...", options: ["Terwujudnya kemakmuran dan keadilan sosial yang merata bagi seluruh rakyat Indonesia disertai keseimbangan hak dan kewajiban.", "Pembagian hasil pembangunan ekonomi hanya kepada daerah yang memiliki pendapatan terbesar.", "Penghapusan hak milik pribadi warga negara atas rumah dan lahan usaha.", "Pemberian perlakuan khusus di hadapan hukum bagi pejabat pemerintahan.", "Kebebasan menimbun barang kebutuhan pokok untuk memperoleh keuntungan maksimal."], correct: 0, exp: "Jawaban A benar karena Sila ke-5 berorientasi pada kesejahteraan yang berkeadilan bagi seluruh rakyat serta keseimbangan hak dan kewajiban." },
+        { topic: "Keterkaitan Antar-Sila Pancasila", q: "Kelima sila dalam Pancasila merupakan satu kesatuan yang utuh dan tersusun secara 'hierarkis piramidal', yang artinya...", options: ["Sila kelima berkedudukan paling tinggi dan membawahi sila-sila sebelumnya.", "Setiap sila berdiri sendiri secara terpisah sehingga dapat diamalkan secara parsial.", "Sila-sila tersusun bertingkat di mana sila di atasnya menjiwai dan meliputi sila-sila di bawahnya.", "Sila pertama tidak memiliki hubungan langsung dengan terwujudnya keadilan sosial pada sila kelima.", "Urutan sila Pancasila dapat diubah sewaktu-waktu mengikuti kebijakan pemerintah."], correct: 2, exp: "Jawaban C tepat: susunan Pancasila bersifat hierarkis piramidal di mana sila di atasnya menjiwai sila di bawahnya." },
+        { topic: "Keterkaitan Antar-Sila Pancasila", q: "Kebijakan pemerataan pembangunan (Sila ke-5) harus diputuskan secara demokratis bersama wakil rakyat (Sila ke-4), memperkokoh persatuan wilayah Nusantara (Sila ke-3), menghormati hak-hak masyarakat terdampak (Sila ke-2), serta dipertanggungjawabkan secara moral kepada Tuhan (Sila ke-1). Hal ini membuktikan bahwa Pancasila bersifat...", options: ["Kesatuan organis yang sila-silanya saling menjiwai dan mengkualifikasi", "Kumpulan norma adat yang hanya mengikat aparatur pemerintah pusat", "Doktrin tertutup yang menolak pembaruan sistem pembangunan", "Aturan sementara sebelum ditetapkannya undang-undang baru", "Pedoman terpisah yang berlaku pada bidang masing-masing saja"], correct: 0, exp: "Jawaban A benar karena kelima sila bekerja sama sebagai satu kesatuan organis yang saling menjiwai." },
+        { topic: "Pancasila sebagai Ideologi Negara", q: "Pancasila berkedudukan sebagai ideologi terbuka bagi bangsa Indonesia. Pengertian ideologi terbuka adalah...", options: ["Ideologi yang nilai-nilai dasarnya dapat diganti setiap lima tahun sekali dalam sidang MPR.", "Ideologi yang nilai dasarnya bersifat tetap dan tidak berubah, namun penjabarannya dinamis dan fleksibel mengikuti perkembangan zaman tanpa kehilangan jati dirinya.", "Ideologi yang menerima seluruh paham asing masuk tanpa melalui penyaringan nilai.", "Ideologi yang hanya berfungsi sebagai simbol tanpa perlu diterapkan dalam kehidupan nyata.", "Ideologi yang dirumuskan berdasarkan kehendak satu kelompok elite penguasa."], correct: 1, exp: "Jawaban B tepat: nilai dasar Pancasila tetap abadi, sementara nilai instrumental dan praksisnya dinamis." },
+        { topic: "Dimensi Ideologi Terbuka", q: "Menurut pakar ilmu politik Alfian, kualitas suatu ideologi terbuka ditentukan oleh tiga dimensi utama yang dimilikinya, yaitu...", options: ["Dimensi politik, dimensi hukum, dan dimensi pertahanan", "Dimensi realitas, dimensi idealisme, dan dimensi fleksibilitas", "Dimensi sejarah, dimensi ekonomi, dan dimensi budaya", "Dimensi nasional, dimensi regional, dan dimensi internasional", "Dimensi dogmatis, dimensi doktriner, dan dimensi otoriter"], correct: 1, exp: "Jawaban B benar: tiga dimensi ideologi terbuka adalah dimensi realitas, idealisme, dan fleksibilitas." },
+        { topic: "Dimensi Ideologi Terbuka", q: "Nilai-nilai dasar Pancasila tidak diimpor dari luar negeri, melainkan digali dari kebudayaan, adat istiadat, dan kenyataan hidup bangsa Indonesia sendiri. Hal ini menunjukkan Pancasila memenuhi...", options: ["Dimensi Idealisme", "Dimensi Realitas", "Dimensi Fleksibilitas", "Dimensi Pragmatis", "Dimensi Sekuler"], correct: 1, exp: "Jawaban B benar karena Dimensi Realitas bermakna nilai dasar berakar dalam pengalaman nyata masyarakat." },
+        { topic: "Tataran Nilai Pancasila", q: "Penjabaran nilai-nilai dasar Pancasila ke dalam bentuk peraturan perundang-undangan (UUD NRI Tahun 1945, Tap MPR, Undang-Undang) dan lembaga pelaksananya disebut...", options: ["Nilai Dasar", "Nilai Instrumental", "Nilai Praksis", "Nilai Mutlak", "Nilai Subjektif"], correct: 1, exp: "Jawaban B tepat: Nilai Instrumental merupakan penjabaran nilai dasar ke dalam norma hukum dan kebijakan." },
+        { topic: "Tataran Nilai Pancasila", q: "Para siswa secara sukarela mengumpulkan donasi untuk membantu warga yang terdampak bencana banjir. Tindakan nyata tersebut merupakan perwujudan Pancasila pada tataran...", options: ["Nilai Dasar", "Nilai Instrumental", "Nilai Praksis", "Nilai Filosofis", "Nilai Konstitusional"], correct: 2, exp: "Jawaban C benar karena Nilai Praksis adalah realisasi nyata nilai Pancasila dalam tindakan sehari-hari." },
+        { topic: "Perbedaan Ideologi Terbuka & Tertutup", q: "Perbedaan mendasar antara Pancasila sebagai ideologi terbuka dengan ideologi tertutup terletak pada...", options: ["Ideologi tertutup bersifat demokratis, sedangkan ideologi terbuka bersifat otoriter.", "Ideologi terbuka bersumber dari kekayaan rohani dan budaya masyarakatnya sendiri serta menghargai pluralisme, sedangkan ideologi tertutup dipaksakan oleh elite penguasa.", "Ideologi terbuka melarang warga negara menyampaikan kritik terhadap kebijakan publik.", "Ideologi tertutup menjamin kebebasan beragama secara penuh tanpa batas.", "Ideologi terbuka hanya berlaku pada saat negara berada dalam keadaan darurat."], correct: 1, exp: "Jawaban B benar: ideologi terbuka tumbuh dari konsensus budaya masyarakat, sedangkan tertutup dipaksakan penguasa." },
+        { topic: "Peluang Pancasila di Era Global", q: "Perkembangan teknologi digital dan konektivitas global menghadirkan peluang positif bagi penguatan nilai-nilai Pancasila, di antaranya...", options: ["Mengganti bahasa Indonesia dengan bahasa asing dalam seluruh forum resmi sekolah.", "Memperluas promosi nilai gotong royong, toleransi, serta pemasaran produk ekonomi kreatif lokal ke pasar global.", "Menghapus batas kedaulatan wilayah negara demi kebebasan perdagangan bebas.", "Meninggalkan musyawarah desa karena dianggap tidak sejalan dengan modernisasi.", "Membatasi pelajar mengakses referensi ilmu pengetahuan dari luar negeri."], correct: 1, exp: "Jawaban B tepat: globalisasi membuka ruang luas memperkenalkan budaya Nusantara dan UMKM ke dunia." },
+        { topic: "Peluang Pancasila di Era Global", q: "Dalam menghadapi pesatnya perkembangan kecerdasan buatan (AI) dan transformasi digital, peluang penerapan Pancasila diwujudkan dengan cara...", options: ["Menjadikan Pancasila sebagai kompas etika dan filter moral agar pemanfaatan teknologi tetap memuliakan martabat manusia.", "Melarang penggunaan perangkat komputer dan internet di lingkungan sekolah.", "Membebaskan penyebaran algoritma tanpa memperhatikan privasi dan hak warga negara.", "Mengutamakan keuntungan ekonomi semata tanpa memedulikan dampak sosial.", "Menyerahkan seluruh regulasi digital kepada perusahaan teknologi asing."], correct: 0, exp: "Jawaban A benar: Pancasila berperan sebagai pedoman etis pengembangan IPTEK agar tetap humanis." },
+        { topic: "Tantangan Pancasila di Era Global", q: "Masuknya paham-paham transnasional seperti radikalisme, ekstremisme, dan terorisme melalui media digital menjadi tantangan serius bagi Pancasila karena...", options: ["Mendorong peningkatan jumlah wisatawan mancanegara ke Indonesia.", "Berupaya mengganti konsensus dasar Pancasila serta merusak persatuan dan keutuhan NKRI melalui intoleransi dan kekerasan.", "Memperkuat kerukunan antarumat beragama di tingkat pedesaan.", "Meningkatkan minat generasi muda terhadap kesenian tradisional.", "Mempercepat pemerataan pembangunan infrastruktur di wilayah perbatasan."], correct: 1, exp: "Jawaban B tepat: radikalisme berupaya merombak dasar negara Pancasila dan keutuhan NKRI." },
+        { topic: "Tantangan Pancasila di Era Global", q: "Gaya hidup konsumerisme, hedonisme, dan individualisme yang terbawa arus globalisasi merupakan tantangan yang secara langsung dapat mengikis nilai Pancasila terutama...", options: ["Semangat persatuan, kekeluargaan, gotong royong (Sila ke-3), dan keadilan sosial (Sila ke-5)", "Ketentuan mengenai bendera dan bahasa negara", "Tata cara pengangkatan duta dan konsul", "Kewenangan Badan Pemeriksa Keuangan dalam memeriksa anggaran", "Syarat pengajuan kasasi ke Mahkamah Agung"], correct: 0, exp: "Jawaban A benar: individualisme melemahkan gotong royong, sedangkan konsumerisme merusak keadilan sosial." },
+        { topic: "Tantangan Pancasila di Era Global", q: "Maraknya penyebaran berita bohong (hoaks) dan ujaran kebencian bermuatan SARA di media sosial merupakan tantangan era global yang mengancam...", options: ["Persatuan dan kesatuan bangsa (Sila ke-3) serta kemanusiaan yang adil dan beradab (Sila ke-2)", "Kestabilan nilai tukar mata uang rupiah", "Pelaksanaan ekspor hasil kelautan nasional", "Pembangunan kawasan industri di luar Pulau Jawa", "Program pertukaran pelajar antarnegara"], correct: 0, exp: "Jawaban A benar: hoaks memecah belah kerukunan warga dan merendahkan martabat sesama manusia." },
+        { topic: "Sikap Menghadapi Tantangan Global", q: "Sikap paling tepat bagi pelajar dalam menyikapi masuknya budaya populer global agar kepribadian bangsa tetap terjaga adalah...", options: ["Menutup diri secara total dan menolak seluruh informasi dari luar negeri.", "Meniru mentah-mentah semua tren gaya hidup asing tanpa mempertimbangkan norma bangsa.", "Bersikap terbuka namun selektif dengan menyaring budaya asing menggunakan nilai Pancasila serta tetap melestarikan budaya lokal.", "Mengganti bahasa Indonesia dengan bahasa gaul campuran asing dalam kegiatan resmi.", "Menganggap kesenian daerah sudah kuno dan tidak relevan lagi dipelajari."], correct: 2, exp: "Jawaban C tepat: keterbukaan yang selektif menyaring hal positif tanpa kehilangan jati diri Pancasila." },
+        { topic: "Pancasila sebagai Dasar & Ideologi", q: "Kedudukan Pancasila sebagai dasar negara (philosophische grondslag) mengandung konsekuensi bahwa...", options: ["Seluruh penyelenggaraan kekuasaan negara dan pembentukan peraturan perundang-undangan wajib bersumber dan berpedoman pada nilai-nilai Pancasila.", "Pancasila hanya digunakan sebagai bahan hafalan dalam upacara bendera hari Senin.", "Peraturan daerah diperbolehkan bertentangan dengan sila-sila Pancasila demi otonomi.", "Pancasila dapat diubah melalui keputusan presiden apabila terjadi krisis ekonomi.", "Hukum asing berlaku lebih tinggi dibandingkan nilai-nilai Pancasila."], correct: 0, exp: "Jawaban A benar: Pancasila merupakan fondasi filosofis dan sumber dari segala sumber hukum negara." },
+        { topic: "Periodisasi Pemberlakuan UUD di Indonesia", q: "Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 pertama kali disahkan dan mulai diberlakukan secara resmi pada tanggal...", options: ["17 Agustus 1945 oleh BPUPKI", "18 Agustus 1945 oleh PPKI", "27 Desember 1949 melalui Konferensi Meja Bundar", "17 Agustus 1950 melalui UUDS", "5 Juli 1959 melalui Dekrit Presiden"], correct: 1, exp: "Jawaban B tepat: PPKI mengesahkan UUD 1945 pada sidang tanggal 18 Agustus 1945." },
+        { topic: "Periodisasi Pemberlakuan UUD di Indonesia", q: "Pada periode awal kemerdekaan (1945–1949), sistem pemerintahan yang diatur UUD 1945 adalah presidensial. Namun, sejak keluarnya Maklumat Pemerintah tanggal 14 November 1945, praktik pemerintahan berubah menjadi sistem...", options: ["Monarki absolut", "Parlementer (menteri-menteri bertanggung jawab kepada parlemen/KNIP)", "Negara serikat federasi", "Presidensial terpusat", "Demokrasi terpimpin"], correct: 1, exp: "Jawaban B benar: Maklumat Pemerintah 14 November 1945 mengubah pertanggungjawaban kabinet menjadi kepada KNIP (parlementer)." },
+        { topic: "Periodisasi Pemberlakuan UUD di Indonesia", q: "Pada periode 27 Desember 1949 hingga 17 Agustus 1950, Indonesia memberlakukan Konstitusi RIS sebagai hasil Konferensi Meja Bundar. Pada masa tersebut, bentuk negara Indonesia adalah...", options: ["Negara Kesatuan dengan sistem presidensial", "Negara Serikat (Federasi — Republik Indonesia Serikat) dengan sistem parlementer semu", "Negara Konfederasi dengan kepala negara raja", "Negara Kesatuan dengan sistem demokrasi terpimpin", "Negara Bagian di bawah pemerintahan Belanda"], correct: 1, exp: "Jawaban B tepat: di bawah Konstitusi RIS 1949, Indonesia berubah menjadi negara serikat." },
+        { topic: "Periodisasi Pemberlakuan UUD di Indonesia", q: "Selama masa berlakunya UUDS 1950 (17 Agustus 1950 – 5 Juli 1959), Indonesia kembali berbentuk Negara Kesatuan dengan sistem pemerintahan parlementer. Kondisi politik yang menonjol pada periode ini adalah...", options: ["Kabinet pemerintahan sangat stabil dan selalu bertahan selama lima tahun penuh", "Kabinet sering jatuh bangun akibat mosi tidak percaya parlemen serta gagalnya Badan Konstituante menyusun UUD baru", "Presiden memegang kekuasaan legislatif dan yudikatif secara tunggal", "Pemilihan Presiden dilakukan secara langsung oleh rakyat setiap empat tahun", "Hanya ada satu partai politik yang diizinkan mengikuti pemilu"], correct: 1, exp: "Jawaban B tepat: periode UUDS 1950 ditandai instabilitas politik dan kemacetan sidang Konstituante." },
+        { topic: "Periodisasi Pemberlakuan UUD di Indonesia", q: "Keputusan ketatanegaraan yang mengakhiri masa berlaku UUDS 1950 dan menetapkan berlakunya kembali UUD 1945 adalah...", options: ["Maklumat Wakil Presiden Nomor X", "Dekrit Presiden 5 Juli 1959", "Surat Perintah Sebelas Maret 1966", "Ketetapan MPR Nomor IX Tahun 1998", "Perjanjian Renville"], correct: 1, exp: "Jawaban B benar: Presiden Soekarno mengeluarkan Dekrit Presiden 5 Juli 1959 untuk memberlakukan kembali UUD 1945." },
+        { topic: "Latar Belakang Perubahan UUD NRI Tahun 1945", q: "Salah satu latar belakang utama tuntutan Reformasi 1998 untuk mengamandemen UUD 1945 adalah struktur kekuasaan sebelum amandemen yang bersifat executive heavy, artinya...", options: ["Kekuasaan Presiden sangat dominan karena memegang kekuasaan eksekutif sekaligus kekuasaan membentuk undang-undang tanpa pembatasan masa jabatan yang tegas.", "Dewan Perwakilan Rakyat berwenang memberhentikan Presiden kapan saja tanpa proses hukum.", "Mahkamah Konstitusi memiliki kewenangan membatalkan seluruh keputusan Presiden.", "Pemerintah daerah memegang penuh kewenangan pertahanan dan hubungan luar negeri.", "Masa jabatan Presiden dibatasi hanya satu kali selama empat tahun."], correct: 0, exp: "Jawaban A tepat: sebelum amandemen, UUD 1945 memberikan porsi kekuasaan sangat besar kepada Presiden tanpa pembatasan masa jabatan yang jelas." },
+        { topic: "Latar Belakang Perubahan UUD NRI Tahun 1945", q: "Banyak pasal dalam naskah asli UUD 1945 dirumuskan terlalu singkat sehingga menimbulkan multi-tafsir. Contoh pasal yang paling sering ditafsirkan sepihak untuk melanggengkan kekuasaan sebelum amandemen adalah...", options: ["Pasal 7 mengenai masa jabatan Presiden dan Wakil Presiden yang berbunyi 'dapat dipilih kembali' tanpa batasan maksimal periode", "Pasal 35 mengenai bendera negara Sang Merah Putih", "Pasal 36 mengenai bahasa negara ialah Bahasa Indonesia", "Pasal 29 Ayat (1) mengenai negara berdasar atas Ketuhanan Yang Maha Esa", "Pasal 31 Ayat (1) mengenai hak warga negara mendapat pengajaran"], correct: 0, exp: "Jawaban A benar: rumusan Pasal 7 asli tanpa batasan maksimal periode memungkinkan seseorang menjabat terus-menerus." },
+        { topic: "Proses Perubahan UUD NRI Tahun 1945", q: "Berdasarkan Pasal 37 Ayat (1) UUD NRI Tahun 1945, usul perubahan pasal-pasal Undang-Undang Dasar dapat diagendakan dalam sidang MPR apabila diajukan oleh...", options: ["Sekurang-kurangnya 1/3 dari jumlah anggota Majelis Permusyawaratan Rakyat (MPR)", "Presiden secara sepihak tanpa persetujuan parlemen", "Sekurang-kurangnya 10 orang hakim agung", "Seluruh gubernur di Indonesia melalui surat bersama", "Mahkamah Konstitusi atas permohonan warga negara"], correct: 0, exp: "Jawaban A tepat: Pasal 37 Ayat (1) mensyaratkan usul perubahan UUD diajukan minimal 1/3 anggota MPR." },
+        { topic: "Proses Perubahan UUD NRI Tahun 1945", q: "Amandemen terhadap UUD NRI Tahun 1945 dilaksanakan oleh MPR melalui empat tahapan sidang tahunan, yaitu pada tahun...", options: ["1999, 2000, 2001, dan 2002", "1998, 1999, 2000, dan 2001", "2000, 2002, 2004, dan 2006", "1997, 1998, 1999, dan 2000", "2001, 2002, 2003, dan 2004"], correct: 0, exp: "Jawaban A benar: amandemen UUD 1945 dilakukan dalam 4 tahap berturut-turut pada 1999, 2000, 2001, dan 2002." },
+        { topic: "Kesepakatan Dasar Perubahan UUD 1945", q: "Berikut ini yang merupakan salah satu dari lima kesepakatan dasar MPR dalam mengubah UUD NRI Tahun 1945 adalah...", options: ["Tidak mengubah Pembukaan UUD NRI Tahun 1945 serta tetap mempertahankan Negara Kesatuan Republik Indonesia (NKRI)", "Mengubah bentuk negara kesatuan menjadi negara serikat apabila diperlukan", "Mengganti sistem pemerintahan presidensial menjadi sistem parlementer", "Menghapus naskah asli UUD 1945 secara keseluruhan", "Mengganti Pancasila pada alinea keempat Pembukaan UUD 1945"], correct: 0, exp: "Jawaban A tepat: lima kesepakatan dasar MPR meliputi tidak mengubah Pembukaan UUD 1945 dan mempertahankan NKRI." },
+        { topic: "Hasil Perubahan UUD NRI Tahun 1945", q: "Salah satu hasil penting Perubahan Pertama UUD NRI Tahun 1945 (1999) dalam rangka memperkuat fungsi legislasi parlemen adalah...", options: ["Kekuasaan membentuk undang-undang dialihkan dari Presiden kepada Dewan Perwakilan Rakyat (DPR) sesuai Pasal 20 Ayat (1)", "DPR diberi kewenangan memberhentikan Presiden kapan saja", "Dewan Pertimbangan Agung dibubarkan secara permanen", "Mahkamah Konstitusi dibentuk sebagai pengawal konstitusi", "Pemilihan Presiden secara langsung oleh rakyat mulai diberlakukan"], correct: 0, exp: "Jawaban A benar: Pasal 20 Ayat (1) menegaskan DPR memegang kekuasaan membentuk undang-undang." },
+        { topic: "Hasil Perubahan UUD NRI Tahun 1945", q: "Perubahan Kedua UUD NRI Tahun 1945 (tahun 2000) memberikan penguatan besar terhadap perlindungan hak warga negara dengan menambahkan bab khusus mengenai Hak Asasi Manusia, yaitu pada...", options: ["Bab XA (Pasal 28A sampai dengan Pasal 28J)", "Bab I (Pasal 1 sampai dengan Pasal 3)", "Bab VIIB (Pasal 22E tentang Pemilihan Umum)", "Bab IX (Pasal 24 tentang Kekuasaan Kehakiman)", "Bab XIV (Pasal 33 tentang Perekonomian Nasional)"], correct: 0, exp: "Jawaban A tepat: Bab XA (Pasal 28A–28J) ditambahkan sebagai jaminan konstitusional HAM." },
+        { topic: "Hasil Perubahan UUD NRI Tahun 1945", q: "Lembaga negara baru yang lahir dari Perubahan Ketiga UUD NRI Tahun 1945 (tahun 2001) untuk menjaga kehormatan hakim serta menguji undang-undang terhadap UUD adalah...", options: ["Komisi Yudisial (KY) dan Mahkamah Konstitusi (MK)", "Dewan Pertimbangan Agung (DPA) dan Badan Pemeriksa Keuangan (BPK)", "Komisi Pemberantasan Korupsi (KPK) dan Ombudsman RI", "Komisi Pemilihan Umum (KPU) dan Bawaslu", "Mahkamah Agung (MA) dan Kejaksaan Agung"], correct: 0, exp: "Jawaban A tepat: Perubahan Ketiga membentuk Mahkamah Konstitusi dan Komisi Yudisial." },
+        { topic: "Perbandingan UUD 1945 Sebelum & Sesudah Amandemen", q: "Perbedaan mendasar mengenai kedudukan Majelis Permusyawaratan Rakyat (MPR) sebelum dan sesudah amandemen UUD NRI Tahun 1945 adalah...", options: ["Sebelum amandemen MPR merupakan lembaga tertinggi negara pemegang kedaulatan rakyat sepenuhnya; sesudah amandemen MPR berkedudukan sejajar dengan lembaga tinggi negara lainnya.", "Sebelum amandemen MPR dipilih langsung oleh rakyat; sesudah amandemen diangkat oleh Presiden.", "Sesudah amandemen MPR berwenang memilih dan melantik Presiden secara langsung tanpa Pemilu.", "Sebelum amandemen MPR hanya terdiri dari anggota DPD saja.", "Tidak ada perubahan kedudukan MPR sebelum maupun sesudah amandemen."], correct: 0, exp: "Jawaban A tepat: pasca-amandemen MPR berkedudukan sejajar dengan lembaga negara lainnya." },
+        { topic: "Perbandingan UUD 1945 Sebelum & Sesudah Amandemen", q: "Perbedaan mekanisme pemilihan Presiden dan Wakil Presiden sebelum dan sesudah amandemen UUD NRI Tahun 1945 adalah...", options: ["Sebelum amandemen dipilih oleh MPR dengan suara terbanyak; sesudah amandemen dipilih dalam satu pasangan secara langsung oleh rakyat melalui Pemilu (Pasal 6A).", "Sebelum amandemen dipilih langsung oleh rakyat; sesudah amandemen dipilih oleh DPR.", "Sebelum amandemen ditunjuk oleh Mahkamah Agung; sesudah amandemen dipilih oleh MPR.", "Sesudah amandemen Presiden dipilih oleh rakyat, sedangkan Wakil Presiden dipilih oleh MPR.", "Sebelum dan sesudah amandemen keduanya sama-sama dipilih oleh MPR."], correct: 0, exp: "Jawaban A tepat: Presiden dan Wakil Presiden dipilih secara langsung oleh rakyat dalam satu pasangan." },
+        { topic: "Perbandingan UUD 1945 Sebelum & Sesudah Amandemen", q: "Dari segi sistematika naskah konstitusi, perubahan yang terjadi pada UUD NRI Tahun 1945 setelah empat kali amandemen adalah...", options: ["Sebelum amandemen terdiri dari Pembukaan, Batang Tubuh (16 Bab, 37 Pasal), dan Penjelasan; sesudah amandemen terdiri dari Pembukaan dan Pasal-Pasal (21 Bab, 73 Pasal) tanpa bagian Penjelasan.", "Jumlah pasal diringkas dari 73 pasal menjadi 37 pasal.", "Bagian Pembukaan UUD 1945 ikut diubah dan ditambah lima alinea baru.", "Aturan Peralihan dan Aturan Tambahan dihapuskan seluruhnya.", "Bagian Penjelasan diperpanjang menjadi 50 halaman terpisah."], correct: 0, exp: "Jawaban A benar: setelah amandemen sistematika UUD 1945 terdiri dari Pembukaan dan Pasal-Pasal tanpa bagian Penjelasan." },
+        { topic: "Makna Demokrasi dalam Kehidupan", q: "Secara etimologis, kata 'demokrasi' berasal dari bahasa Yunani yaitu 'demos' dan 'kratos/kratein'. Menurut Abraham Lincoln, hakikat demokrasi adalah...", options: ["Pemerintahan yang dikendalikan oleh sekelompok bangsawan terpelajar.", "Pemerintahan dari rakyat, oleh rakyat, dan untuk rakyat (government of the people, by the people, and for the people).", "Kekuasaan tunggal di tangan kepala negara tanpa lembaga pengawas.", "Pemerintahan yang mendahulukan kepentingan pemilik modal besar.", "Sistem kekuasaan tanpa aturan hukum yang mengikat penguasa."], correct: 1, exp: "Jawaban B tepat: definisi Abraham Lincoln menegaskan kedaulatan rakyat (dari, oleh, dan untuk rakyat)." },
+        { topic: "Ciri-Ciri Negara Demokrasi", q: "Manakah rangkaian indikator berikut yang menunjukkan ciri-ciri utama sebuah negara demokrasi?", options: ["Pemilu berkala yang bebas dan adil, jaminan perlindungan HAM, supremasi hukum, pembagian kekuasaan (checks and balances), serta kebebasan pers.", "Sistem satu partai tunggal, penyensoran ketat media massa, dan peradilan di bawah kendali eksekutif.", "Pembatasan hak pilih hanya bagi warga berpendidikan tinggi dan pelarangan serikat pekerja.", "Masa jabatan kepala negara seumur hidup dan penghapusan lembaga parlemen.", "Penyelesaian sengketa politik melalui kekuatan militer."], correct: 0, exp: "Jawaban A memuat pilar utama negara demokrasi konstitusional." },
+        { topic: "Kedaulatan Rakyat dalam UUD 1945", q: "Pasal 1 Ayat (2) UUD NRI Tahun 1945 hasil amandemen menegaskan bahwa 'Kedaulatan berada di tangan rakyat dan dilaksanakan menurut...'", options: ["Kehendak mutlak Majelis Permusyawaratan Rakyat", "Undang-Undang Dasar", "Keputusan Presiden", "Peraturan Pemerintah", "Kesepakatan pimpinan partai politik"], correct: 1, exp: "Jawaban B tepat sesuai Pasal 1 Ayat (2) UUD 1945." },
+        { topic: "Peran Pers / Media Massa dalam Demokrasi", q: "Pers dan media massa sering disebut sebagai 'pilar keempat demokrasi' (the fourth estate) setelah lembaga eksekutif, legislatif, dan yudikatif karena berperan strategis sebagai...", options: ["Lembaga yang berwenang membatalkan undang-undang dan memecat menteri.", "Media informasi publik, sarana pendidikan politik, penyalur aspirasi rakyat, serta kontrol sosial terhadap jalannya kekuasaan pemerintahan.", "Alat propaganda pemerintah yang hanya memberitakan keberhasilan pejabat negara.", "Lembaga peradilan yang menjatuhkan hukuman pidana kepada koruptor.", "Organisasi peserta pemilihan umum yang mengajukan calon presiden."], correct: 1, exp: "Jawaban B tepat: pers berfungsi melakukan kontrol sosial terhadap kekuasaan." },
+        { topic: "Peran Pers / Media Massa dalam Demokrasi", q: "Agar kebebasan pers tetap sehat dan bertanggung jawab dalam negara demokrasi, insan pers wajib mematuhi Kode Etik Jurnalistik, salah satunya adalah...", options: ["Menyajikan berita faktual yang teruji kebenarannya, berimbang (cover both sides), serta menghormati asas praduga tak bersalah.", "Menyebarkan rumor yang belum diverifikasi demi menarik perhatian pembaca.", "Mencantumkan identitas lengkap anak korban kekerasan dalam berita.", "Menolak memuat hak jawab dari pihak yang merasa dirugikan oleh pemberitaan.", "Menyajikan opini pribadi wartawan sebagai fakta utama berita."], correct: 0, exp: "Jawaban A benar: UU No. 40 Tahun 1999 tentang Pers mewajibkan pemberitaan yang berimbang dan akurat." },
+        { topic: "Demokrasi Pancasila, Liberal, dan Sosialis", q: "Perbedaan mendasar antara Demokrasi Pancasila dengan Demokrasi Liberal (Barat) dalam memandang kebebasan individu adalah...", options: ["Demokrasi Liberal membatasi kebebasan individu secara ketat, sedangkan Demokrasi Pancasila membebaskan tanpa aturan.", "Demokrasi Liberal mengutamakan kebebasan individu secara mutlak dan cenderung sekuler, sedangkan Demokrasi Pancasila menyeimbangkan kebebasan individu dengan tanggung jawab moral kepada Tuhan dan masyarakat.", "Demokrasi Pancasila tidak mengakui hak asasi manusia, sedangkan Demokrasi Liberal mengakuinya.", "Demokrasi Liberal mengutamakan musyawarah mufakat, sedangkan Demokrasi Pancasila melarang musyawarah.", "Demokrasi Pancasila menganut sistem partai tunggal."], correct: 1, exp: "Jawaban B tepat: Demokrasi Pancasila menyeimbangkan kebebasan individu dengan tanggung jawab moral." },
+        { topic: "Demokrasi Pancasila, Liberal, dan Sosialis", q: "Perbedaan utama antara Demokrasi Pancasila dengan Demokrasi Sosialis/Komunis adalah...", options: ["Demokrasi Sosialis menganut sistem multipartai bebas, sedangkan Demokrasi Pancasila hanya satu partai.", "Demokrasi Pancasila mengakui hak milik pribadi yang berfungsi sosial dan musyawarah mufakat, sedangkan Demokrasi Sosialis menghapus hak milik pribadi dan memusatkan kekuasaan pada satu partai tunggal.", "Demokrasi Sosialis berlandaskan Ketuhanan Yang Maha Esa, sedangkan Demokrasi Pancasila bersifat ateis.", "Demokrasi Pancasila menolak keberadaan koperasi.", "Demokrasi Sosialis menjamin kebebasan pers tanpa sensor negara."], correct: 1, exp: "Jawaban B benar: Demokrasi Pancasila mengakui kepemilikan pribadi, sedangkan Sosialis menghapusnya." },
+        { topic: "Demokrasi Pancasila, Liberal, dan Sosialis", q: "Keunggulan prinsip musyawarah untuk mufakat dalam Demokrasi Pancasila dibandingkan sistem voting mutlak (suara terbanyak) pada Demokrasi Liberal adalah...", options: ["Mencegah terjadinya tirani mayoritas terhadap kelompok minoritas karena setiap pendapat dihargai dan dicari titik temunya secara kekeluargaan.", "Memungkinkan pemimpin rapat mengambil keputusan sendiri tanpa mendengar peserta.", "Melarang peserta rapat mengajukan keberatan terhadap usulan mayoritas.", "Menghapuskan pelaksanaan pemilihan umum secara langsung.", "Membuat keputusan hanya mengikat kelompok yang menyetujuinya saja."], correct: 0, exp: "Jawaban A tepat: musyawarah mufakat mencegah tirani mayoritas." },
+        { topic: "Keterbukaan Informasi Publik", q: "Hak warga negara untuk mencari, memperoleh, dan menyampaikan informasi dijamin dalam Pasal 28F UUD NRI Tahun 1945 serta UU No. 14 Tahun 2008 tentang Keterbukaan Informasi Publik. Manfaat utama keterbukaan informasi bagi demokrasi adalah...", options: ["Membuka rahasia pertahanan negara dan data pribadi warga kepada pihak asing.", "Mendorong transparansi dan akuntabilitas badan publik, mencegah korupsi, serta meningkatkan partisipasi warga dalam mengawasi kebijakan.", "Menghapus kewajiban instansi pemerintah menyusun laporan keuangan.", "Membatasi masyarakat mengakses dokumen anggaran pembangunan daerah.", "Menggantikan fungsi pengawasan DPR dengan komentar di media sosial."], correct: 1, exp: "Jawaban B tepat: keterbukaan informasi memperkuat transparansi penyelenggaraan negara." },
+        { topic: "Perilaku Demokratis pada Era Keterbukaan Informasi", q: "Saat menerima pesan berantai di media sosial yang berisi isu provokatif dan menyudutkan kelompok tertentu, perilaku demokratis yang paling tepat dilakukan pelajar adalah...", options: ["Langsung meneruskan pesan tersebut ke grup kelas agar teman-teman segera tahu.", "Memeriksa kebenaran informasi ke sumber tepercaya (cek fakta), menahan diri untuk tidak menyebarkan hoaks, serta melaporkan konten ujaran kebencian.", "Menulis komentar balasan berisi makian kepada pengirim pesan.", "Membuat akun anonim untuk menyebarkan isu tandingan yang sama provokatifnya.", "Menganggap seluruh informasi yang viral di internet pasti benar."], correct: 1, exp: "Jawaban B benar: literasi digital ('saring sebelum sharing') adalah wujud tanggung jawab warga." },
+        { topic: "Perilaku Demokratis pada Era Keterbukaan Informasi", q: "Warga negara berhak menyampaikan kritik terhadap pelayanan publik melalui media sosial. Agar tetap sejalan dengan etika demokrasi dan hukum (Pasal 28J UUD NRI 1945), kritik tersebut sebaiknya disampaikan dengan cara...", options: ["Berbasis data yang valid, menggunakan bahasa yang santun, memberikan solusi konstruktif, serta tidak memuat fitnah maupun pencemaran nama baik.", "Menyerang kehidupan pribadi dan keluarga pejabat dengan kata-kata kasar.", "Menyebarkan data pribadi (doxing) pejabat publik ke ruang internet.", "Memprovokasi massa untuk merusak fasilitas umum jika keluhan belum ditanggapi.", "Menggunakan identitas palsu untuk menyebarkan tuduhan tanpa bukti."], correct: 0, exp: "Jawaban A tepat: kritik harus konstruktif, berbasis data, dan santun." },
+        { topic: "Membiasakan Perilaku Demokratis di Sekolah", q: "Wujud budaya demokrasi yang sehat dalam musyawarah pemilihan dan penyusunan program kerja OSIS di sekolah adalah...", options: ["Memberikan hak bicara yang setara bagi setiap peserta rapat serta menghargai perbedaan pendapat tanpa memaksakan kehendak.", "Hanya mendengarkan usulan pengurus senior dan mengabaikan pendapat anggota baru.", "Menolak melaksanakan program kerja yang sudah disepakati bersama karena usulannya kalah.", "Menetapkan keputusan rapat secara sepihak di luar forum resmi.", "Mengintimidasi adik kelas agar tidak berani mengajukan pertanyaan."], correct: 0, exp: "Jawaban A mencerminkan kesetaraan dan penghargaan terhadap perbedaan." },
+        { topic: "Membiasakan Perilaku Demokratis di Masyarakat", q: "Contoh pembiasaan perilaku demokratis dalam kehidupan bermasyarakat di lingkungan tempat tinggal adalah...", options: ["Hadir dalam musyawarah warga RT/RW, menyampaikan usulan dengan tertib, dan berpartisipasi melaksanakan hasil keputusan kerja bakti.", "Menutup akses jalan lingkungan secara sepihak tanpa meminta persetujuan warga.", "Memusuhi tetangga yang berbeda pilihan calon pada saat pemilihan kepala daerah.", "Mengabaikan undangan rapat warga karena merasa tidak memerlukan bantuan tetangga.", "Memaksakan aturan pribadi kepada seluruh warga sekitar."], correct: 0, exp: "Jawaban A benar: keterlibatan aktif dalam musyawarah lingkungan RT/RW." },
+        { topic: "Membiasakan Perilaku Demokratis dalam Berbangsa", q: "Dalam penyelenggaraan Pemilihan Umum di Indonesia, sikap pemilih yang mencerminkan kedewasaan berdemokrasi adalah...", options: ["Memilih secara rasional berdasarkan rekam jejak dan visi calon, menolak politik uang (money politics), serta menjaga kerukunan setelah pemungutan suara selesai.", "Menerima pemberian uang dari tim sukses asalkan tetap mencoblos sesuai pilihan sendiri.", "Memutus hubungan pertemanan dengan kerabat yang memiliki pilihan politik berbeda.", "Menyebarkan kampanye hitam untuk menjatuhkan nama baik kandidat lain.", "Melakukan aksi kekerasan apabila calon yang didukung dinyatakan kalah secara sah."], correct: 0, exp: "Jawaban A tepat: pemilih yang cerdas menolak politik uang dan menjaga persatuan." },
+        // 10 Soal Cadangan PKN
+        { topic: "Pancasila Sumber Hukum", q: "Berdasarkan Pasal 2 UU Nomor 12 Tahun 2011, Pancasila berkedudukan sebagai sumber dari segala sumber hukum negara. Konsekuensi hukum dari kedudukan tersebut adalah...", options: ["Setiap materi muatan peraturan perundang-undangan dari UUD hingga Peraturan Daerah tidak boleh bertentangan dengan nilai-nilai Pancasila.", "Peraturan daerah diperbolehkan mengesampingkan sila-sila Pancasila demi kearifan lokal.", "Pancasila dapat diubah melalui Peraturan Pemerintah Pengganti Undang-Undang.", "Undang-undang yang disahkan DPR tidak perlu selaras dengan nilai Pancasila.", "Perjanjian internasional otomatis membatalkan berlakunya nilai dasar Pancasila."], correct: 0, exp: "Jawaban A tepat: Pancasila menjadi tolok ukur validitas seluruh peraturan di Indonesia." },
+        { topic: "Batas Keterbukaan Ideologi", q: "Keterbukaan ideologi Pancasila bersifat terarah dan memiliki batas-batas yang jelas agar jati diri bangsa tetap terjaga. Berikut ini yang BUKAN merupakan batas keterbukaan ideologi Pancasila adalah...", options: ["Stabilitas nasional yang dinamis dan sehat", "Larangan terhadap paham Marxisme, Leninisme, dan Komunisme", "Mencegah berkembangnya paham liberalisme ekstrem yang bertentangan dengan asas kekeluargaan", "Larangan terhadap pandangan ekstrem yang meresahkan kehidupan masyarakat", "Menutup diri dari seluruh perkembangan ilmu pengetahuan dan teknologi modern"], correct: 4, exp: "Jawaban E bukan batas larangan karena Pancasila terbuka terhadap IPTEK modern." },
+        { topic: "Checks and Balances", q: "Sebagai wujud mekanisme saling mengawasi dan mengimbangi (checks and balances) dalam UUD NRI Tahun 1945, Presiden dalam memberikan grasi dan rehabilitasi wajib memperhatikan pertimbangan...", options: ["Mahkamah Agung (MA)", "Dewan Perwakilan Rakyat (DPR)", "Mahkamah Konstitusi (MK)", "Badan Pemeriksa Keuangan (BPK)", "Komisi Yudisial (KY)"], correct: 0, exp: "Jawaban A benar: grasi dan rehabilitasi memperhatikan pertimbangan Mahkamah Agung." },
+        { topic: "Uji Materiil MK & MA", q: "Dalam sistem kekuasaan kehakiman pasca-amandemen UUD NRI Tahun 1945, pembagian kewenangan pengujian peraturan perundang-undangan antara Mahkamah Konstitusi (MK) dan Mahkamah Agung (MA) adalah...", options: ["MK menguji Undang-Undang terhadap UUD NRI Tahun 1945, sedangkan MA menguji peraturan perundang-undangan di bawah undang-undang terhadap undang-undang.", "MA menguji Undang-Undang terhadap UUD NRI Tahun 1945, sedangkan MK menguji Peraturan Daerah terhadap Undang-Undang.", "MK dan MA sama-sama berwenang membatalkan Peraturan Menteri secara langsung.", "Hanya DPR yang berwenang membatalkan Peraturan Daerah yang bertentangan dengan Undang-Undang.", "Komisi Yudisial berwenang menguji Undang-Undang terhadap UUD NRI Tahun 1945."], correct: 0, exp: "Jawaban A tepat: MK menguji UU terhadap UUD, MA menguji peraturan di bawah UU terhadap UU." },
+        { topic: "Fungsi DPD", q: "Pembentukan Dewan Perwakilan Daerah (DPD) melalui amandemen UUD NRI Tahun 1945 bertujuan memperkuat ikatan daerah dalam wadah NKRI melalui kewenangan...", options: ["Mengajukan dan ikut membahas RUU yang berkaitan dengan otonomi daerah, hubungan pusat dan daerah, serta pengelolaan sumber daya alam.", "Menggantikan kedudukan gubernur sebagai kepala pemerintahan di provinsi.", "Mengambil alih kewenangan DPR dalam menyetujui anggaran belanja negara.", "Menjadikan setiap provinsi sebagai negara bagian yang memiliki konstitusi sendiri.", "Mengangkat dan memberhentikan bupati/wali kota secara langsung."], correct: 0, exp: "Jawaban A benar sesuai Pasal 22D UUD 1945." },
+        { topic: "Impeachment Presiden", q: "Dalam sistem presidensial hasil amandemen UUD NRI Tahun 1945 (Pasal 7A dan 7B), Presiden dan/atau Wakil Presiden tidak dapat dijatuhkan hanya karena perbedaan pandangan politik, melainkan hanya dapat diberhentikan apabila terbukti melakukan pelanggaran hukum berat yang diputus terlebih dahulu oleh...", options: ["Mahkamah Konstitusi (MK) atas usul DPR, sebelum diputuskan dalam sidang paripurna MPR", "Badan Pemeriksa Keuangan secara sepihak", "Komisi Pemilihan Umum melalui pemungutan suara ulang", "Dewan Perwakilan Daerah tanpa melibatkan DPR", "Komisi Yudisial bersama gubernur seluruh Indonesia"], correct: 0, exp: "Jawaban A tepat: pemakzulan wajib diputus secara hukum oleh Mahkamah Konstitusi terlebih dahulu." },
+        { topic: "Asas Pemilu Luber Jurdil", q: "Pasal 22E Ayat (1) UUD NRI Tahun 1945 menetapkan bahwa Pemilihan Umum dilaksanakan secara langsung, umum, bebas, rahasia, jujur, dan adil. Makna asas 'Bebas' dalam Pemilu adalah...", options: ["Setiap warga negara yang memenuhi syarat berhak menentukan pilihannya menurut hati nurani tanpa paksaan, tekanan, atau intimidasi dari pihak mana pun.", "Pemilih boleh mencoblos lebih dari satu kali di beberapa TPS berbeda.", "Peserta Pemilu bebas menyebarkan fitnah dan ujaran kebencian selama masa kampanye.", "Penyelenggara Pemilu bebas mengubah hasil penghitungan suara.", "Warga negara asing yang sedang berkunjung bebas ikut mencoblos."], correct: 0, exp: "Jawaban A benar: asas Bebas menjamin kemerdekaan hati nurani pemilih tanpa tekanan." },
+        { topic: "Demokrasi Ekonomi (Pasal 33)", q: "Untuk menghadapi persaingan ekonomi global agar tetap berpihak pada kesejahteraan rakyat, Pasal 33 UUD NRI Tahun 1945 menegaskan bahwa cabang-cabang produksi yang penting bagi negara dan yang menguasai hajat hidup orang banyak...", options: ["Dikuasai oleh negara dan dipergunakan untuk sebesar-besar kemakmuran rakyat", "Diserahkan sepenuhnya kepada mekanisme pasar bebas dan korporasi asing", "Dimonopoli oleh perusahaan swasta tertentu tanpa regulasi pemerintah", "Dikelola hanya oleh pemerintah daerah penghasil sumber daya saja", "Dibiarkan tanpa pengawasan negara agar harga ditentukan pasar"], correct: 0, exp: "Jawaban A sesuai Pasal 33 Ayat (2) dan (3) UUD 1945." },
+        { topic: "Pembatasan HAM", q: "Menurut Pasal 28J Ayat (2) UUD NRI Tahun 1945, dalam menjalankan hak dan kebebasannya, setiap orang wajib tunduk kepada pembatasan yang ditetapkan dengan undang-undang dengan maksud semata-mata untuk...", options: ["Menjamin pengakuan serta penghormatan atas hak dan kebebasan orang lain serta memenuhi tuntutan yang adil sesuai pertimbangan moral, nilai-nilai agama, keamanan, dan ketertiban umum.", "Membungkam seluruh kritik masyarakat terhadap pelayanan publik pemerintah.", "Melindungi pejabat publik dari segala bentuk pengawasan masyarakat.", "Menghapus hak warga negara untuk memperoleh informasi publik.", "Membatasi kebebasan beragama bagi kelompok minoritas."], correct: 0, exp: "Jawaban A tepat sesuai Pasal 28J Ayat (2) UUD 1945." },
+        { topic: "Bela Negara Pelajar", q: "Pasal 27 Ayat (3) UUD NRI Tahun 1945 menyatakan bahwa setiap warga negara berhak dan wajib ikut serta dalam upaya pembelaan negara. Wujud bela negara yang paling relevan bagi pelajar SMK/SMA di era digital adalah...", options: ["Belajar dengan tekun, menguasai ilmu pengetahuan dan teknologi secara positif, menjaga persatuan, serta menangkal hoaks dan radikalisme digital.", "Membentuk kelompok bersenjata secara mandiri di luar pengawasan negara.", "Menolak mempelajari bahasa asing dan perkembangan teknologi modern.", "Melakukan peretasan (hacking) terhadap situs web negara lain tanpa izin.", "Mengabaikan tata tertib sekolah demi menunjukkan kebebasan pribadi."], correct: 0, exp: "Jawaban A tepat: bela negara bagi pelajar diwujudkan melalui prestasi akademik dan literasi digital." }
+      ],
+
+      bing: [
+        // 30 Soal Utama Bahasa Inggris (Sesuai Kisi-Kisi Murni Dwi Astuti, S.Pd)
+        { topic: "Report Text: Kesimpulan", passage: PASSAGES.routerReport, q: "What is the best conclusion of the text above?", options: ["Basic network switches are superior to routers in managing global internet traffic.", "Routers are vital networking devices that securely direct data packets across multiple computer networks.", "Modern routers can only operate when connected via traditional copper Ethernet cables.", "Home networks never require built-in firewalls because IP addresses are naturally encrypted.", "Dynamic routing tables are exclusively used by basic switches inside a single LAN."], correct: 1, exp: "Pilihan B tepat karena merangkum klasifikasi umum dan kesimpulan fungsi utama secara akurat." },
+        { topic: "Report Text: Informasi Tersurat", passage: PASSAGES.routerReport, q: "According to the text, how does a router determine the optimal transmission path for data?", options: ["By disabling its built-in firewall during peak network traffic.", "By connecting all external networks directly into a single unmanaged switch.", "By inspecting the destination IP address of each incoming packet and using dynamic routing tables.", "By converting wireless radio waves into low-voltage electrical signals.", "By blocking all incoming data packets from large enterprises."], correct: 2, exp: "Informasi tersurat pada kalimat ke-4 teks router." },
+        { topic: "Report Text: Rujukan Kata", passage: PASSAGES.routerReport, q: "The word 'They' in the sentence 'They inspect the destination IP address of every incoming data packet...' refers to...", options: ["Ethernet ports", "Computer networks", "Modern routers", "Data packets", "Wireless antennas"], correct: 2, exp: "Kata ganti jamak 'They' merujuk pada subjek 'Modern routers'." },
+        { topic: "Report Text: Informasi Tersirat", passage: PASSAGES.routerReport, q: "What can be inferred from the text regarding a basic network switch?", options: ["A basic network switch cannot route data packets between distinct global networks on its own.", "A basic network switch has stronger built-in firewalls than an enterprise router.", "A basic network switch calculates dynamic routing tables faster than modern routers.", "A basic network switch is prohibited in schools and home networks.", "A basic network switch eliminates the need for Ethernet ports in modern offices."], correct: 0, exp: "Secara tersirat, switch hanya bekerja di dalam satu LAN dan tidak mampu merutekan antarjaringan berbeda." },
+        { topic: "Report Text: Sinonim Kata", passage: PASSAGES.routerReport, q: "The word 'crucial' in the last sentence is closest in meaning to...", options: ["Optional", "Essential", "Temporary", "Fragile", "Outdated"], correct: 1, exp: "'Crucial' berarti sangat penting, bersinonim dengan 'essential'." },
+        { topic: "Report Text: Informasi Tersurat", passage: PASSAGES.fiberReport, q: "Why are fiber optic cables completely immune to electromagnetic interference?", options: ["Because they are wrapped in thick layers of pure copper shielding.", "Because they utilize light waves instead of electricity to carry data.", "Because they transmit signals across very short indoor distances.", "Because they automatically lower network bandwidth during electrical storms.", "Because telecommunications providers bury them deep beneath the ocean floor."], correct: 1, exp: "Tersurat pada kalimat ketiga teks fiber optic." },
+        { topic: "Report Text: Informasi Tersurat", passage: PASSAGES.fiberReport, q: "What materials are used to construct the ultra-thin strands inside fiber optic cables?", options: ["Pure copper and aluminum alloys", "Pure glass or plastic fibers", "Liquid silicon and steel wires", "Carbon nanotubes and gold plating", "Compressed rubber and galvanized iron"], correct: 1, exp: "Tersurat pada kalimat pertama teks fiber optic." },
+        { topic: "Report Text: Kesimpulan", passage: PASSAGES.fiberReport, q: "What is the primary conclusion of the report text on fiber optic cables?", options: ["Traditional copper cables will soon replace fiber optic backbone networks.", "Fiber optic cables deliver superior bandwidth, high speed, and immunity to electromagnetic interference for backbone networks.", "Plastic fibers are incapable of carrying digital data as pulses of light.", "Electromagnetic interference frequently disrupts light waves inside glass fibers.", "Telecommunications providers avoid using fiber optics due to slow transfer rates."], correct: 1, exp: "Opsi B menyimpulkan keunggulan bandwidth, kecepatan, dan kekebalan interferensi serat optik." },
+        { topic: "Report Text: Rujukan Kata", passage: PASSAGES.fiberReport, q: "The word 'they' in the sentence 'Furthermore, because they utilize light waves instead of electricity...' refers to...", options: ["Telecommunications providers", "Electrical signals", "Fiber optic cables", "Copper cables", "Long distances"], correct: 2, exp: "Kata ganti 'they' merujuk pada 'fiber optic cables'." },
+        { topic: "Simple Present Tense: Kalimat Pasif", q: "Which of the following sentences is correctly structured in the Simple Present Passive Voice?", options: ["Network engineers monitor server performance every hour.", "Server performance is monitored by network engineers every hour.", "Network engineers are monitoring server performance right now.", "Server performance monitored all client requests yesterday.", "Network engineers will monitor server performance tomorrow."], correct: 1, exp: "Rumus Simple Present Passive Voice adalah Subject + is/am/are + Verb 3 ('is monitored')." },
+        { topic: "Simple Present Tense: Kosakata Tepat", q: "A managed Ethernet switch _______ incoming data frames to specific ports based on MAC addresses.", options: ["forward", "forwards", "forwarding", "are forwarded", "forwarded"], correct: 1, exp: "Subjek tunggal 'A managed Ethernet switch' dalam aktif Present menggunakan verb+s ('forwards')." },
+        { topic: "Simple Present Tense: Kosakata Tepat", q: "Modern enterprise servers _______ redundant power supplies to prevent unexpected system downtime.", options: ["includes", "including", "include", "is included", "was included"], correct: 2, exp: "Subjek jamak 'Modern enterprise servers' dalam aktif Present menggunakan Verb 1 murni ('include')." },
+        { topic: "Simple Present Tense: Kosakata Tepat", q: "An uninterruptible power supply (UPS) _______ instant battery backup whenever the main electrical power fails.", options: ["provides", "provide", "providing", "are provided", "provided"], correct: 0, exp: "Subjek tunggal 'An uninterruptible power supply (UPS)' menggunakan 'provides'." },
+        { topic: "Simple Present Tense: Aktif ke Pasif", q: "Change this active sentence into the Simple Present Passive Voice:\n'Advanced encryption protocols protect confidential user data during transmission.'", options: ["Confidential user data is protected by advanced encryption protocols during transmission.", "Confidential user data are protecting advanced encryption protocols during transmission.", "Confidential user data protects advanced encryption protocols during transmission.", "Confidential user data was protected by advanced encryption protocols during transmission.", "Confidential user data has been protected by advanced encryption protocols yesterday."], correct: 0, exp: "Objek aktif menjadi subjek pasif diikuti 'is' + Verb 3 ('is protected')." },
+        { topic: "Report Text Rumpang", passage: PASSAGES.serverCloze, q: "Choose the most appropriate word to complete blank (15) in the passage:", options: ["process", "processes", "processing", "processed", "are processed"], correct: 1, exp: "Struktur paralel: 'stores, (15) processes, and delivers'." },
+        { topic: "Report Text Rumpang", passage: PASSAGES.serverCloze, q: "Choose the most appropriate word to complete blank (16) in the passage:", options: ["sends", "send", "sending", "are sent", "sent"], correct: 0, exp: "Subjek tunggal 'the browser' dengan makna aktif menggunakan 'sends'." },
+        { topic: "Report Text Rumpang", passage: PASSAGES.serverCloze, q: "Choose the most appropriate verb phrase to complete blank (17) in the passage:", options: ["transmit", "transmits", "are transmitted", "is transmitted", "transmitting"], correct: 2, exp: "Subjek jamak 'the requested website files' dengan makna pasif menggunakan 'are transmitted'." },
+        { topic: "Explanation Text: Informasi Tersirat", passage: PASSAGES.cloudExplanation, q: "What can be inferred from the text about accessing files stored in cloud computing platforms?", options: ["Users cannot retrieve their cloud files if their device has no active internet connection.", "Cloud files can only be opened on the exact physical computer used during the upload.", "Virtualization software permanently erases user files after twenty-four hours.", "Cloud computing eliminates the existence of physical servers in data centers.", "Local hard drives are required to decrypt files inside remote data centers."], correct: 0, exp: "Tanpa koneksi internet aktif, file cloud tidak dapat diakses." },
+        { topic: "Explanation Text: Kesimpulan", passage: PASSAGES.cloudExplanation, q: "What is the best conclusion of the explanation text on cloud computing?", options: ["Local hard drives offer greater global accessibility than remote data centers.", "Cloud computing enables secure, on-demand remote file access through internet encryption and server virtualization.", "Virtual machines consume significantly more storage space than physical servers.", "Data encryption prevents users from opening their files on mobile devices.", "Large data centers only store software applications rather than user databases."], correct: 1, exp: "Opsi B merangkum keseluruhan mekanisme kerja cloud computing." },
+        { topic: "Explanation Text: Padanan Kata", passage: PASSAGES.cloudExplanation, q: "The word 'allocated' in the sentence '...so computing capacity can be allocated dynamically' has the closest meaning to...", options: ["Destroyed", "Distributed", "Restricted", "Concealed", "Postponed"], correct: 1, exp: "'Allocated' bersinonim dengan 'distributed' (didistribusikan)." },
+        { topic: "Explanation Text: Kesimpulan", passage: PASSAGES.acidRainExplanation, q: "What conclusion can be drawn from the explanation text about acid rain?", options: ["Acid rain is exclusively caused by natural forest fires in unpopulated areas.", "Industrial and vehicle gas emissions react with atmospheric moisture to produce acid rain that harms ecosystems and buildings.", "Prevailing winds neutralize nitric and sulfuric acids before they reach the ground.", "Burning fossil fuels reduces the concentration of sulfur dioxide in the atmosphere.", "Aquatic ecosystems benefit from higher levels of nitric acid in rainwater."], correct: 1, exp: "Opsi B merangkum hubungan sebab-akibat terjadinya hujan asam." },
+        { topic: "Explanation Text: Sinonim", passage: PASSAGES.acidRainExplanation, q: "The word 'emitted' in the second sentence is closest in meaning to...", options: ["Absorbed", "Released", "Filtered", "Solidified", "Purified"], correct: 1, exp: "'Emitted' bersinonim dengan 'released' (dilepaskan)." },
+        { topic: "Explanation Text: Tersirat", passage: PASSAGES.acidRainExplanation, q: "What is implied about the geographical impact of acid rain based on the text?", options: ["Acid rain only falls directly above the smokestacks of power plants.", "Regions located far away from industrial centers can still suffer damage from acid rain.", "Limestone structures are completely unaffected by sulfuric acid precipitation.", "Snow and fog never carry acidic compounds back to the Earth's surface.", "Acidic pollutants remain permanently suspended in the upper atmosphere."], correct: 1, exp: "Angin dapat membawa polutan asam jarak jauh ke wilayah lain." },
+        { topic: "Explanation Text: Tersurat", passage: PASSAGES.acidRainExplanation, q: "According to the text, which two gases primarily trigger the formation of acid rain?", options: ["Carbon monoxide and methane", "Sulfur dioxide (SO2) and nitrogen oxides (NOx)", "Helium and hydrogen sulfide", "Ozone and chlorofluorocarbons", "Argon and carbon dioxide"], correct: 1, exp: "Tersurat pada kalimat kedua teks acid rain." },
+        { topic: "Explanation Text: Tersirat", passage: PASSAGES.dnsExplanation, q: "What can be inferred if an operating system already finds a website's IP address in its local DNS cache?", options: ["It does not need to send external queries to root and TLD name servers.", "The web browser will refuse to load the requested webpage.", "The user must manually enter the numerical IP address into the search bar.", "The recursive DNS resolver will delete the local cache immediately.", "The authoritative name server will block the user's connection."], correct: 0, exp: "Jika sudah tersimpan di cache lokal, query eksternal tidak perlu dilakukan." },
+        { topic: "Explanation Text: Sinonim", passage: PASSAGES.dnsExplanation, q: "The word 'translating' in the first sentence is closest in meaning to...", options: ["Converting", "Erasing", "Delaying", "Duplicating", "Blocking"], correct: 0, exp: "'Translating' bersinonim dengan 'converting' (mengonversi)." },
+        { topic: "Explanation Text: Tersurat", passage: PASSAGES.dnsExplanation, q: "According to the text, which server returns the exact IP address to allow the browser to connect to the website?", options: ["The local DNS cache", "The authoritative name server", "The root server directly", "The client's Ethernet switch", "The hardware firewall"], correct: 1, exp: "Tersurat pada kalimat terakhir teks DNS." },
+        { topic: "Explanation Text: Sinonim", passage: PASSAGES.dnsExplanation, q: "The word 'establishes' in the last sentence is closest in meaning to...", options: ["Terminates", "Creates", "Ignores", "Interrupts", "Postpones"], correct: 1, exp: "'Establishes' bersinonim dengan 'creates' (membangun/membuat)." },
+        { topic: "Explanation Text: Kesimpulan", passage: PASSAGES.dnsExplanation, q: "What is the main conclusion of the explanation text about DNS?", options: ["Internet users must memorize numerical IP addresses to access school websites.", "DNS systematically translates domain names into IP addresses through hierarchical servers so browsers can load webpages.", "Local DNS caches prevent browsers from reaching authoritative name servers.", "Top-level domain servers store all multimedia files of every website.", "Recursive DNS resolvers are only needed when internet connections fail."], correct: 1, exp: "Opsi B menyimpulkan fungsi utama dan tahapan kerja DNS." },
+        { topic: "Explanation Text: Kesimpulan", passage: PASSAGES.tcpExplanation, q: "What overall conclusion can be drawn from the explanation text about the TCP three-way handshake?", options: ["A server sends data immediately without waiting for client acknowledgment.", "TCP ensures reliable two-way communication by verifying synchronization and acknowledgment between client and server before data transfer.", "The client sends an ACK packet before receiving a SYN-ACK packet from the server.", "Bidirectional data transfer occurs before the handshake sequence starts.", "TCP three-way handshake is used to disconnect devices from local networks."], correct: 1, exp: "Opsi B menyimpulkan tujuan dan alur tiga langkah TCP." },
+        // 20 Soal Cadangan Bahasa Inggris
+        { topic: "Cadangan: Report vs Descriptive", q: "Which of the following titles is most suitable for a Report Text rather than a Descriptive Text?", options: ["My New Wireless Router in Lab TKJ 1", "Wireless Access Points in Modern Computer Networks", "Our School's Main Server Room on the Second Floor", "My Personal Gaming PC Setup at Home", "How I Configured My Friend's Wi-Fi Yesterday"], correct: 1, exp: "Report Text membahas objek secara umum/universal." },
+        { topic: "Cadangan: Explanation vs Procedure", q: "What is the fundamental difference between an Explanation Text and a Procedure Text?", options: ["Explanation text uses imperative commands to instruct readers, whereas procedure text describes natural phenomena.", "Explanation text explains objectively how or why a phenomenon occurs, whereas procedure text provides step-by-step instructions to perform a task.", "Explanation text is always written in Simple Past Tense, whereas procedure text uses Future Tense.", "Explanation text tells fictional stories, whereas procedure text presents historical biographies.", "Explanation text has no generic structure, whereas procedure text has general classification."], correct: 1, exp: "Explanation menjelaskan proses fenomena, Procedure memberi instruksi langkah kerja." },
+        { topic: "Cadangan: Aktif ke Pasif", q: "Change into the Simple Present Passive Voice:\n'Network firewalls inspect incoming and outgoing data packets continuously.'", options: ["Incoming and outgoing data packets is inspected by network firewalls continuously.", "Incoming and outgoing data packets are inspected by network firewalls continuously.", "Incoming and outgoing data packets were inspected by network firewalls continuously.", "Incoming and outgoing data packets are inspecting network firewalls continuously.", "Incoming and outgoing data packets inspected by network firewalls continuously."], correct: 1, exp: "Subjek jamak menggunakan 'are' + Verb 3." },
+        { topic: "Cadangan: Negatif Present", q: "A basic unmanaged network hub _______ filter MAC addresses; it simply broadcasts incoming signals to every connected port.", options: ["do not", "does not", "is not", "are not", "did not"], correct: 1, exp: "Subjek tunggal menggunakan bantuan 'does not'." },
+        { topic: "Cadangan: Konjungsi Sebab-Akibat", q: "Complete the explanation sentence below:\n'A computer processor generates intense thermal energy under heavy workloads; _______, a heatsink and cooling fan are required to prevent overheating.'", options: ["nevertheless", "consequently", "although", "meanwhile", "whereas"], correct: 1, exp: "Konjungsi sebab-akibat yang tepat adalah 'consequently'." },
+        { topic: "Cadangan: Rujukan Kata", passage: PASSAGES.firewallReport, q: "The word 'It' in the second sentence ('It establishes a protective barrier...') refers to...", options: ["Network traffic", "A firewall", "The public internet", "Security rules", "An internal network"], correct: 1, exp: "Kata ganti 'It' merujuk pada 'A firewall'." },
+        { topic: "Cadangan: Informasi Tersurat", passage: PASSAGES.firewallReport, q: "According to the text, in what ways can firewalls be implemented in a network?", options: ["Exclusively as physical hardware appliances", "As dedicated hardware appliances, software applications, or a combination of both", "Only as cloud-based email filters", "Strictly as fiber optic cable adapters", "Only inside public internet routers"], correct: 1, exp: "Tersurat pada kalimat ketiga teks firewall." },
+        { topic: "Cadangan: Passive Modal", q: "Unauthorized network intrusions can _______ effectively by implementing multi-factor authentication and strong firewalls.", options: ["prevent", "prevents", "be prevented", "prevented", "preventing"], correct: 2, exp: "Rumus pasif modal: Modal + be + Verb 3." },
+        { topic: "Cadangan: Pemilihan Noun", q: "Implementing end-to-end encryption significantly strengthens data _______ across wireless networks.", options: ["secure", "securely", "security", "securing", "secured"], correct: 2, exp: "Dibutuhkan kata benda (Noun) 'security'." },
+        { topic: "Cadangan: Subject-Verb Agreement", q: "Every standard IPv4 address _______ of four numerical octets separated by periods.", options: ["consist", "consists", "consisting", "are consisted", "is consist"], correct: 1, exp: "'Every' diikuti kata benda tunggal, menggunakan kata kerja 'consists'." },
+        { topic: "Cadangan: Sinonim Kosakata", q: "The word 'vulnerable' in the sentence 'Outdated operating systems are highly vulnerable to ransomware attacks' is closest in meaning to...", options: ["Immune", "Susceptible", "Resistant", "Encrypted", "Invincible"], correct: 1, exp: "'Vulnerable' (rentan) bersinonim dengan 'susceptible'." },
+        { topic: "Cadangan: Konjungsi Kronologis", q: "In an explanation text describing how solar panels generate electricity, which transitional word properly introduces the final stage of the process?", options: ["Initially", "Meanwhile", "Ultimately", "Previously", "Conversely"], correct: 2, exp: "'Ultimately' menandai tahapan akhir proses." },
+        { topic: "Cadangan: Sinonim", q: "The word 'occurs' in the sentence 'Evaporation occurs when liquid water absorbs heat energy from the sun' is closest in meaning to...", options: ["Vanishes", "Takes place", "Freezes", "Prevents", "Condenses"], correct: 1, exp: "'Occurs' bersinonim dengan 'takes place'." },
+        { topic: "Cadangan: Pasif ke Aktif", q: "Which active sentence has the exact same meaning as:\n'Automated system backups are created by the server every midnight'?", options: ["The server creates automated system backups every midnight.", "The server created automated system backups every midnight.", "Automated system backups create the server every midnight.", "The server is creating automated system backups every midnight.", "The server has created automated system backups every midnight."], correct: 0, exp: "Subjek tunggal diikuti Verb 1 + s ('creates')." },
+        { topic: "Cadangan: Struktur Report", q: "What are the two main components of the generic structure of a Report Text?", options: ["Orientation and Complication", "General Classification and Description", "General Statement and Sequenced Explanation", "Goal, Materials, and Steps", "Thesis, Arguments, and Reiteration"], correct: 1, exp: "Struktur Report Text adalah General Classification dan Description." },
+        { topic: "Cadangan: Kosakata TJKT", q: "High network _______ causes noticeable audio and video delays during live online meetings.", options: ["latency", "resolution", "capacity", "brightness", "dimension"], correct: 0, exp: "'Latency' (waktu tunda) menyebabkan delay." },
+        { topic: "Cadangan: Pemilihan Adverb", q: "Solid-state drives (SSDs) access and transfer digital files much more _______ than traditional mechanical hard disk drives.", options: ["rapid", "rapidly", "rapidity", "rapidness", "most rapid"], correct: 0, exp: "Dibutuhkan Adverb berakhiran -ly, yaitu 'rapidly'." },
+        { topic: "Cadangan: Unsur Kebahasaan", q: "Why is the Simple Present Tense predominantly used in both Report Texts and Explanation Texts?", options: ["Because both text types describe past historical events that never happen again.", "Because both text types present general facts, scientific truths, and ongoing natural or technical processes.", "Because writers want to express personal wishes about the future.", "Because passive sentences cannot be formed in any other tense.", "Because technical terms only exist in the present tense."], correct: 1, exp: "Simple Present Tense menyatakan fakta ilmiah dan kebenaran umum." },
+        { topic: "Cadangan: Sinonim", q: "The word 'substantial' in 'Upgrading to fiber optics brings a substantial improvement in upload speed' is closest in meaning to...", options: ["Negligible", "Significant", "Minor", "Trivial", "Uncertain"], correct: 1, exp: "'Substantial' bersinonim dengan 'significant' (besar/berarti)." },
+        { topic: "Cadangan: Tujuan Explanation", q: "What is the main communicative purpose of an Explanation Text titled 'How Lightning Is Formed During Thunderstorms'?", options: ["To persuade readers to stay indoors during rainy weather.", "To explain the scientific sequence of how and why lightning occurs in nature.", "To describe a specific thunderstorm that happened last week.", "To instruct students on how to build a lightning rod at home.", "To entertain readers with a myth about thunder and lightning."], correct: 1, exp: "Tujuan Explanation Text adalah menjelaskan proses bagaimana dan mengapa fenomena terjadi." }
+      ]
+    };
+
+    // =========================================================================
+    // DATA RANGKUMAN MATERI LENGKAP SESUAI KISI-KISI
+    // =========================================================================
+    const SUMMARY_DATA = {
+      pkn: `
+        <h3>Rangkuman Materi: Pendidikan Pancasila Kelas XI / Fase F</h3>
+        
+        <h4>1. Makna & Hierarki Sila Pancasila</h4>
+        <ul>
+          <li><strong>Sila I (Ketuhanan Yang Maha Esa):</strong> Pengakuan terhadap Tuhan YME serta jaminan kebebasan beragama dan beribadah sesuai keyakinan (Pasal 29 UUD NRI 1945).</li>
+          <li><strong>Sila II (Kemanusiaan yang Adil dan Beradab):</strong> Penghormatan terhadap harkat martabat manusia, penegakan HAM, dan tenggang rasa.</li>
+          <li><strong>Sila III (Persatuan Indonesia):</strong> Nasionalisme dan menempatkan persatuan bangsa di atas kepentingan pribadi/golongan dalam bingkai Bhinneka Tunggal Ika.</li>
+          <li><strong>Sila IV (Kerakyatan...):</strong> Demokrasi khas Indonesia melalui musyawarah untuk mufakat dengan semangat kekeluargaan.</li>
+          <li><strong>Sila V (Keadilan Sosial...):</strong> Keadilan dan kemakmuran merata, keseimbangan hak dan kewajiban, serta menolak monopoli/korupsi.</li>
+          <li><strong>Hierarkis Piramidal:</strong> Susunan mutlak di mana Sila 1 menjiwai Sila 2, 3, 4, dan 5 secara berurutan dan membentuk kesatuan organis.</li>
+        </ul>
+
+        <h4>2. Pancasila sebagai Ideologi Terbuka</h4>
+        <p>Nilai dasarnya tetap abadi, namun penjabarannya fleksibel mengikuti zaman. Memiliki 3 dimensi utama (Alfian):</p>
+        <ul>
+          <li><strong>Dimensi Idealisme:</strong> Mengandung cita-cita luhur bernegara.</li>
+          <li><strong>Dimensi Realitas:</strong> Berakar dari kenyataan hidup dan budaya masyarakat Indonesia.</li>
+          <li><strong>Dimensi Fleksibilitas:</strong> Mampu merespons perkembangan IPTEK dan zaman.</li>
+        </ul>
+        <p>Serta 3 tataran nilai: Nilai Dasar, Nilai Instrumental (UU, Perpres, dll), dan Nilai Praksis (perilaku nyata).</p>
+
+        <h4>3. Periodisasi Pemberlakuan Konstitusi (UUD) di Indonesia</h4>
+        <ul>
+          <li><strong>UUD 1945 Naskah Asli (1945–1949):</strong> Disahkan PPKI 18 Agustus 1945.</li>
+          <li><strong>Konstitusi RIS (1949–1950):</strong> Bentuk negara serikat (federal) dengan sistem parlementer semu.</li>
+          <li><strong>UUDS 1950 (1950–1959):</strong> Negara kesatuan dengan sistem parlementer; diwarnai instabilitas kabinet.</li>
+          <li><strong>Kembali ke UUD 1945:</strong> Ditetapkan melalui <strong>Dekrit Presiden 5 Juli 1959</strong>.</li>
+        </ul>
+
+        <h4>4. Amandemen UUD NRI Tahun 1945</h4>
+        <p>Dilakukan 4 tahap oleh MPR (1999–2002) untuk mengakhiri kekuasaan <em>executive heavy</em>, memperkuat sistem <em>checks and balances</em>, membatasi masa jabatan presiden maksimal 2 periode, serta membentuk <strong>Mahkamah Konstitusi (MK)</strong>, <strong>KY</strong>, dan <strong>DPD</strong>. 5 Kesepakatan Dasar MPR meliputi tidak mengubah Pembukaan UUD 1945 dan mempertahankan NKRI.</p>
+
+        <h4>5. Budaya Demokrasi & Keterbukaan Informasi</h4>
+        <ul>
+          <li><strong>Demokrasi Pancasila:</strong> Menyeimbangkan kebebasan individu dengan tanggung jawab moral kepada Tuhan dan masyarakat serta mengutamakan musyawarah mufakat.</li>
+          <li><strong>Peran Pers:</strong> Sebagai pilar keempat demokrasi (kontrol sosial) berdasarkan UU No. 40 Tahun 1999.</li>
+          <li><strong>Literasi Digital:</strong> Wajib menyaring informasi sebelum membagikan (*saring sebelum sharing*) untuk mencegah hoaks dan ujaran kebencian di era keterbukaan informasi (Pasal 28F & 28J UUD 1945).</li>
+        </ul>
+      `,
+      bing: `
+        <h3>Rangkuman Materi: Bahasa Inggris Kelas XI TJKT</h3>
+
+        <h4>1. Report Text (Teks Laporan Faktual)</h4>
+        <ul>
+          <li><strong>Social Function:</strong> Menyampaikan informasi faktual mengenai suatu objek secara umum dan objektif. (Bedakan dengan Descriptive Text yang membahas objek spesifik milik tertentu).</li>
+          <li><strong>Generic Structure:</strong> 
+            <br>1. <em>General Classification</em> (Klasifikasi/definisi umum di paragraf awal).
+            <br>2. <em>Description</em> (Rincian komponen, sifat fisik, dan fungsi objek).
+          </li>
+          <li><strong>Language Features:</strong> Menggunakan <strong>Simple Present Tense</strong> (karena membahas fakta umum/ilmiah) serta kata rujukan (*pronouns* seperti *it, they*).</li>
+        </ul>
+
+        <h4>2. Simple Present Tense, Active & Passive Voice</h4>
+        <ul>
+          <li><strong>Active Voice (Subjek melakukan tindakan):</strong> 
+            <br>• Plural (We, They, Routers): Subject + Verb 1 murni + Object.
+            <br>• Singular (He, She, It, A router): Subject + Verb 1 (-s/es) + Object.
+          </li>
+          <li><strong>Passive Voice (Menekankan objek/proses):</strong> Rumus = Subject (pasif) + <strong>is / am / are</strong> + <strong>Verb 3</strong>. Contoh: <em>Data packets are transmitted by the router.</em></li>
+        </ul>
+
+        <h4>3. Explanation Text (Teks Proses Eksplanasi)</h4>
+        <ul>
+          <li><strong>Social Function:</strong> Menjelaskan proses *bagaimana* atau *mengapa* suatu fenomena alam, sosial, atau teknis terjadi berdasarkan sebab-akibat.</li>
+          <li><strong>Generic Structure:</strong> 
+            <br>1. <em>General Statement</em> (Pernyataan umum fenomena).
+            <br>2. <em>Sequenced Explanation</em> (Tahapan proses kronologis).
+          </li>
+          <li><strong>Language Features:</strong> Menggunakan *action verbs*, konjungsi sebab-akibat (*consequently, therefore, because*), serta konjungsi kronologis (*subsequently, then*).</li>
+        </ul>
+
+        <h4>4. Strategi Membaca & Vocabulary (Level C2)</h4>
+        <p>Sering muncul soal sinonim/padanan kata akademik:</p>
+        <ul>
+          <li><em>Crucial / Essential / Vital</em> = Penting</li>
+          <li><em>Emit / Release / Discharge</em> = Mengeluarkan / Memancarkan</li>
+          <li><em>Occur / Take place</em> = Terjadi</li>
+          <li><em>Absorb / Take in</em> = Menyerah</li>
+          <li><em>Prevent / Avoid / Hinder</em> = Mencegah</li>
+        </ul>
+      `
+    };
+
+    // =========================================================================
+    // LOGIKA UTAMA APLIKASI KUIS & CBT
+    // =========================================================================
+    let currentMapel = 'pkn';
+    let sessionList = [];
+    let pointer = 0;
+    let totalCorrect = 0;
+    let userAnswers = {};
+
+    function shuffleArray(array) {
+      let arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    function openSubject(mapel) {
+      currentMapel = mapel;
+      let rawData = QUIZ_BANK[mapel];
+
+      // Shuffle soal dan shuffle opsi jawaban (A-E) otomatis
+      sessionList = shuffleArray(rawData).map(item => {
+        let optionsWithIndex = item.options.map((opt, idx) => ({ text: opt, originalIdx: idx }));
+        let shuffledOptions = shuffleArray(optionsWithIndex);
+        let newCorrectIdx = shuffledOptions.findIndex(o => o.originalIdx === item.correct);
+        return {
+          topic: item.topic,
+          passage: item.passage,
+          q: item.q,
+          options: shuffledOptions.map(o => o.text),
+          correct: newCorrectIdx,
+          exp: item.exp
+        };
+      });
+
+      pointer = 0;
+      totalCorrect = 0;
+      userAnswers = {};
+
+      const accent = mapel === 'pkn' ? '#b91c1c' : '#1d4ed8';
+      document.getElementById('btn-next').style.backgroundColor = accent;
+      document.getElementById('btn-retry').style.backgroundColor = accent;
+
+      document.getElementById('view-home').classList.add('hidden');
+      document.getElementById('view-result').classList.add('hidden');
+      document.getElementById('view-summary').classList.add('hidden');
+      document.getElementById('view-quiz').classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = sessionList[pointer];
+      const total = sessionList.length;
+      const subjectLabel = currentMapel === 'pkn' ? 'Pendidikan Pancasila' : 'Bahasa Inggris';
+
+      document.getElementById('lbl-progress').textContent = `${subjectLabel} • Soal ${pointer + 1} dari ${total}`;
+      document.getElementById('lbl-topic').textContent = item.topic;
+
+      const passageBox = document.getElementById('box-passage');
+      if (item.passage) {
+        passageBox.classList.remove('hidden');
+        document.getElementById('passage-title').textContent = item.passage.title;
+        document.getElementById('passage-text').textContent = item.passage.text;
+      } else {
+        passageBox.classList.add('hidden');
+      }
+
+      document.getElementById('lbl-question').innerHTML = `${pointer + 1}. ${item.q.replace(/\n/g, '<br>')}`;
+
+      const optContainer = document.getElementById('box-options');
+      optContainer.innerHTML = '';
+      const letters = ['A', 'B', 'C', 'D', 'E'];
+
+      const savedAnswer = userAnswers[pointer];
+      const isAnswered = savedAnswer !== undefined;
+
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'opt-item';
+        btn.innerHTML = `
+          <span class="opt-letter">${letters[idx]}</span>
+          <span>${optText}</span>
+        `;
+
+        if (isAnswered) {
+          btn.disabled = true;
+          if (idx === item.correct) {
+            btn.classList.add('is-correct');
+          } else if (idx === savedAnswer && savedAnswer !== item.correct) {
+            btn.classList.add('is-wrong');
+          }
+        } else {
+          btn.onclick = () => selectAnswer(idx);
+        }
+        optContainer.appendChild(btn);
+      });
+
+      const fbPanel = document.getElementById('box-feedback');
+      if (isAnswered) {
+        fbPanel.classList.remove('hidden', 'ok', 'err');
+        const isRight = savedAnswer === item.correct;
+        if (isRight) {
+          fbPanel.classList.add('ok');
+          document.getElementById('fb-title').textContent = `Benar (Kunci: ${letters[item.correct]})`;
+        } else {
+          fbPanel.classList.add('err');
+          document.getElementById('fb-title').textContent = `Kurang Tepat — Pilihanmu ${letters[savedAnswer]}, Kunci Jawaban: ${letters[item.correct]}`;
+        }
+        document.getElementById('fb-desc').textContent = item.exp;
+      } else {
+        fbPanel.classList.add('hidden');
+      }
+
+      document.getElementById('btn-prev').style.display = pointer === 0 ? 'none' : 'inline-block';
+      document.getElementById('btn-next').textContent = pointer === total - 1 ? 'Selesai & Lihat Hasil →' : 'Selanjutnya →';
+
+      closeCbtMenu();
+    }
+
+    function selectAnswer(selectedIdx) {
+      userAnswers[pointer] = selectedIdx;
+      renderQuestion();
+    }
+
+    function handleNext() {
+      if (pointer < sessionList.length - 1) {
+        pointer++;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        showResult();
+      }
+    }
+
+    function handlePrev() {
+      if (pointer > 0) {
+        pointer--;
+        renderQuestion();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function toggleCbtMenu() {
+      const dropdown = document.getElementById('cbt-dropdown');
+      dropdown.classList.toggle('show');
+      if (dropdown.classList.contains('show')) {
+        renderCbtGrid();
+      }
+    }
+
+    function closeCbtMenu() {
+      const dropdown = document.getElementById('cbt-dropdown');
+      if (dropdown) dropdown.classList.remove('show');
+    }
+
+    function renderCbtGrid() {
+      const grid = document.getElementById('cbt-grid');
+      grid.innerHTML = '';
+      sessionList.forEach((_, idx) => {
+        const numBtn = document.createElement('div');
+        numBtn.className = 'cbt-num';
+        numBtn.textContent = idx + 1;
+        if (idx === pointer) {
+          numBtn.classList.add('current');
+        } else if (userAnswers[idx] !== undefined) {
+          numBtn.classList.add('answered');
+        }
+        numBtn.onclick = () => {
+          pointer = idx;
+          renderQuestion();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        };
+        grid.appendChild(numBtn);
+      });
+    }
+
+    // ==================== LOGIKA RANGKUMAN MATERI ====================
+    function openSummary() {
+      document.getElementById('view-home').classList.add('hidden');
+      document.getElementById('view-quiz').classList.add('hidden');
+      document.getElementById('view-result').classList.add('hidden');
+      document.getElementById('view-summary').classList.remove('hidden');
+      switchSummary('pkn');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function switchSummary(subject) {
+      const btnPkn = document.getElementById('sum-btn-pkn');
+      const btnBing = document.getElementById('sum-btn-bing');
+      const container = document.getElementById('summary-text-container');
+
+      if (subject === 'pkn') {
+        btnPkn.className = 'btn-primary';
+        btnBing.className = 'btn-ghost';
+        container.innerHTML = SUMMARY_DATA.pkn;
+      } else {
+        btnBing.className = 'btn-primary';
+        btnPkn.className = 'btn-ghost';
+        container.innerHTML = SUMMARY_DATA.bing;
+      }
+    }
+
+    function showResult() {
+      document.getElementById('view-quiz').classList.add('hidden');
+      document.getElementById('view-result').classList.remove('hidden');
+
+      const total = sessionList.length;
+      let correctCount = 0;
+      sessionList.forEach((item, idx) => {
+        if (userAnswers[idx] === item.correct) correctCount++;
+      });
+
+      const wrong = total - correctCount;
+      const nilai = Math.round((correctCount / total) * 100);
+
+      document.getElementById('res-nilai').textContent = nilai;
+      document.getElementById('res-total').textContent = `Total: ${total} Soal`;
+      document.getElementById('res-benar').textContent = `Benar: ${correctCount}`;
+      document.getElementById('res-salah').textContent = `Salah: ${wrong}`;
+
+      const note = document.getElementById('res-note');
+      if (nilai >= 85) {
+        note.textContent = 'Hasil sangat baik. Penguasaan materi kisi-kisi ASAS sudah matang.';
+      } else if (nilai >= 75) {
+        note.textContent = 'Hasil sudah tuntas. Ulangi bagian yang masih keliru agar semakin mantap.';
+      } else {
+        note.textContent = 'Masih perlu latihan ulang. Cermati kembali pembahasan pada setiap soal.';
+      }
+    }
+
+    function retryQuiz() {
+      openSubject(currentMapel);
+    }
+
+    function goHome() {
+      document.getElementById('view-quiz').classList.add('hidden');
+      document.getElementById('view-result').classList.add('hidden');
+      document.getElementById('view-summary').classList.add('hidden');
+      document.getElementById('view-home').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      closeCbtMenu();
+    }
+  </script>
+</body>
+</html>
